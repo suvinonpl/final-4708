@@ -1352,6 +1352,307 @@
           </tbody>
         </table>
       </div>
+      <!-- ============================================================ -->
+      <!-- STEP-BY-STEP CALCULATION MASTERCLASS (แก้งงคำนวณ 100%)        -->
+      <!-- ============================================================ -->
+      <h3 class="sub-title" style="margin-top:26px;">📐 คู่มือสอนคำนวณระบาดวิทยาแบบจับมือทำทีละขั้น (Step-by-Step Calculation Masterclass — อ่านเข้าใจทันทีไม่งง)</h3>
+      <p class="body-p">สรุปวิธีตั้งตาราง $2 \times 2$ มาตรฐาน วิธีแก้ทางเมื่อข้อสอบสลับหัวตาราง และวิธีแทนค่าสูตรคำนวณทีละบรรทัดครบทุกบทเรียนใน Final 4708:</p>
+
+      <!-- Calc Box 0: Standard 2x2 Table & Flipped Table Trap -->
+      <div class="topic-card" style="margin-top:14px;">
+        <div class="topic-card-header">
+          <div class="topic-card-title">
+            <span class="badge badge-rose">STEP 0 • พื้นฐานสำคัญที่สุด</span>
+            <span>วิธีจัดตาราง $2 \times 2$ มาตรฐาน ($a, b, c, d$) &amp; วิธีแก้ทางเมื่อข้อสอบสลับหัวตาราง</span>
+          </div>
+          <span class="badge badge-amber">ห้ามจำแค่ตำแหน่งช่อง ต้องดูความหมาย!</span>
+        </div>
+
+        <p>ในข้อสอบของ <strong>ศ.ดร.นพ.นรินทร์</strong> และ <strong>รศ.นพ.อัครินทร์</strong> โจทย์มัก <strong>สลับแถวหรือสลับคอลัมน์</strong> (เช่น เอา <em>"ไม่เกิดโรค / ปกติ"</em> ไว้ซ้ายมือ หรือเอา <em>"ไม่ได้รับยา / ไม่สัมผัสปัจจัย"</em> ไว้แถวบน) ดังนั้น <strong>ก่อนกดเครื่องคิดเลขทุกครั้ง ต้องเขียนกำกับ $a, b, c, d$ ตามความหมายมาตรฐานนี้เสมอ:</strong></p>
+
+        <div class="grid-2">
+          <div>
+            <h4>1. ตาราง $2 \times 2$ มาตรฐานสำหรับ RCT / Cohort / Case-Control / Cross-Sectional</h4>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ปัจจัยศึกษา / การรักษา<br>(Exposure / Intervention)</th>
+                    <th>เกิดโรค / เหตุการณ์ ($D^+$)<br><small>(Disease / Event +)</small></th>
+                    <th>ไม่เกิดโรค ($D^-$)<br><small>(Disease / Event -)</small></th>
+                    <th>รวมตามแถว<br>(Row Total)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ได้รับยา / สัมผัสปัจจัย ($E^+$)</strong></td>
+                    <td style="background:rgba(37,99,235,0.12);font-weight:800;">$a$<br><small>($E^+ D^+$: ได้ยาและเกิดโรค)</small></td>
+                    <td><strong>$b$</strong><br><small>($E^+ D^-$: ได้ยาแต่ไม่เกิดโรค)</small></td>
+                    <td><strong>$N_1 = a + b$</strong><br><small>(คนได้ยาทั้งหมด)</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>ไม่ได้รับยา / ไม่สัมผัส ($E^-$)</strong></td>
+                    <td style="background:rgba(225,29,72,0.12);font-weight:800;">$c$<br><small>($E^- D^+$: ไม่ได้ยาและเกิดโรค)</small></td>
+                    <td><strong>$d$</strong><br><small>($E^- D^-$: ไม่ได้ยาและไม่เกิดโรค)</small></td>
+                    <td><strong>$N_0 = c + d$</strong><br><small>(คนไม่ได้ยาทั้งหมด)</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>รวมตามคอลัมน์ (Column Total)</strong></td>
+                    <td><strong>$M_1 = a + c$</strong><br><small>(คนเกิดโรคทั้งหมด)</small></td>
+                    <td><strong>$M_0 = b + d$</strong><br><small>(คนไม่เกิดโรคทั้งหมด)</small></td>
+                    <td><strong>$N = a+b+c+d$</strong><br><small>(ประชากรทั้งหมด)</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h4>2. ตัวอย่างการพลิกตารางหลอกในข้อสอบให้กลับมาเป็นตารางมาตรฐาน</h4>
+            <p>สมมติข้อสอบให้ตารางมาว่า: แถวบนคือ <em>"ไม่ได้รับยา AZT ($200$ คน): ทารกไม่ติดเชื้อ $144$ คน, ติดเชื้อ $56$ คน"</em> และแถวล่างคือ <em>"ได้รับยา AZT ($200$ คน): ทารกไม่ติดเชื้อ $184$ คน, ติดเชื้อ $16$ คน"</em></p>
+            <ul>
+              <li><strong>ขั้นที่ 1: หาช่อง $a$ ($E^+ D^+$ = ได้ยาและติดเชื้อ)</strong> $\implies a = \mathbf{16}$ และผลรวมกลุ่มได้ยา $a+b = \mathbf{200}$ (โดย $b = 184$)</li>
+              <li><strong>ขั้นที่ 2: หาช่อง $c$ ($E^- D^+$ = ไม่ได้ยาและติดเชื้อ)</strong> $\implies c = \mathbf{56}$ และผลรวมกลุ่มไม่ได้ยา $c+d = \mathbf{200}$ (โดย $d = 144$)</li>
+              <li><strong>ขั้นที่ 3: คำนวณความเสี่ยง (Risk) จากช่องที่ติดเชื้อ ($D^+$) เท่านั้น!</strong>
+                <br>• ความเสี่ยงในกลุ่มได้ยา ($R_e$) $= \frac{a}{a+b} = \frac{16}{200} = \mathbf{0.08}$ ($8\%$)
+                <br>• ความเสี่ยงในกลุ่มไม่ได้ยา ($R_o$) $= \frac{c}{c+d} = \frac{56}{200} = \mathbf{0.28}$ ($28\%$)
+                <br><span style="color:#e11d48;font-weight:700;">❌ ห้ามเผลอหยิบตัวเลขช่องซ้ายบน ($144/200$) มาเป็น $R_e$ เด็ดขาด เพราะช่องนั้นคือ "ไม่ได้ยาและไม่ติดเชื้อ"!</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calc Box 1: RCT & Cohort Step-by-Step -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="topic-card-title">
+            <span class="badge badge-indigo">CALCULATION GUIDE 1</span>
+            <span>วิธีคำนวณตัววัดใน RCT และ Cohort Study (RR, RRR, ARR, NNT, AR, AR%, PAR, PAR%, Effect Size)</span>
+          </div>
+          <span class="badge badge-teal">บทที่ 1 &amp; บทที่ 2 (อ.นรินทร์)</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4>ก. กรณีศึกษาการรักษา/ป้องกันโรค (RCT: เมื่อยาช่วยลดการเกิดโรค $R_e &lt; R_o$)</h4>
+            <div class="formula-box">
+              <div class="formula-title">ลำดับการกดเครื่องคิดเลข 5 ขั้นตอน (RCT)</div>
+              <p style="margin:4px 0;"><strong>ขั้นที่ 1: คำนวณความเสี่ยงในแต่ละกลุ่ม (Risk / Incidence Proportion)</strong></p>
+              $$R_e = \frac{a}{a+b} \quad (\text{กลุ่มทดลอง/ได้ยา}), \qquad R_o = \frac{c}{c+d} \quad (\text{กลุ่มควบคุม/ยาหลอก})$$
+              <p style="margin:4px 0;"><strong>ขั้นที่ 2: คำนวณความเสี่ยงสัมพัทธ์ (Relative Risk: $\text{RR}$)</strong></p>
+              $$\text{RR} = \frac{R_e}{R_o}$$
+              <p style="margin:4px 0;"><strong>ขั้นที่ 3: คำนวณสัดส่วนความเสี่ยงที่ลดลงสัมพัทธ์ (Relative Risk Reduction: $\text{RRR}$ หรือ Efficacy)</strong></p>
+              $$\text{RRR} = \frac{R_o - R_e}{R_o} = 1 - \text{RR} \quad (\text{คูณ } 100 \text{ เพื่อตอบเป็น } \%)$$
+              <p style="margin:4px 0;"><strong>ขั้นที่ 4: คำนวณผลต่างความเสี่ยงสัมบูรณ์ (Absolute Risk Reduction: $\text{ARR}$)</strong></p>
+              $$\text{ARR} = |R_o - R_e| \quad (\text{ใช้ค่าทศนิยม เช่น } 0.28 - 0.08 = 0.20)$$
+              <p style="margin:4px 0;"><strong>ขั้นที่ 5: คำนวณจำนวนผู้ป่วยที่ต้องรักษา (Number Needed to Treat: $\text{NNT}$)</strong></p>
+              $$\text{NNT} = \frac{1}{\text{ARR (ทศนิยม)}} = \frac{100}{\text{ARR (เป็น \%)}}$$
+            </div>
+            <p><small><strong>💡 หมายเหตุสำคัญ (กรณีโจทย์ถาม "อัตราการหายป่วย / Cure Rate" เช่น โจทย์ยา Peramivir ข้อ 4):</strong><br>
+            หากโจทย์ให้จำนวนคน <strong>"หายป่วย"</strong> มา เช่น ยาใหม่หาย $\frac{90}{100} = 0.90$ ($90\%$) vs ยาเดิมหาย $\frac{64}{80} = 0.80$ ($80\%$):<br>
+            • ผลต่างอัตราการหาย (Absolute Benefit Increase: $\text{ABI}$ หรือ $\text{ARR}$) $= |0.90 - 0.80| = \mathbf{0.10}$ ($10\%$)<br>
+            • $\text{NNT} = \frac{1}{0.10} = \mathbf{10\text{ คน}}$ (หรือถ้าคิดจากอัตราการไม่หาย: ยาใหม่ไม่หาย $10\%$ vs ยาเดิมไม่หาย $20\% \implies \text{ARR} = 0.20 - 0.10 = 0.10 \implies \text{NNT} = 10$ เท่ากันทุกประการ!)</small></p>
+          </div>
+
+          <div>
+            <h4>ข. กรณีศึกษาปัจจัยเสี่ยงใน Cohort Study (เมื่อปัจจัยทำให้เสี่ยงโรคเพิ่มขึ้น $I_e &gt; I_o$)</h4>
+            <div class="formula-box">
+              <div class="formula-title">ลำดับการคำนวณ RR, AR, AR%, PAR, PAR% (Cohort Study)</div>
+              <p style="margin:4px 0;">กำหนดให้ $I_e = \frac{a}{a+b}$ (อุบัติการณ์ในกลุ่มสัมผัส), $I_o = \frac{c}{c+d}$ (อุบัติการณ์ในกลุ่มไม่สัมผัส), และ $I_T = \frac{a+c}{N}$ (อุบัติการณ์ในประชากรทั้งหมด):</p>
+              $$1)\ \textbf{Relative Risk (RR)} = \frac{I_e}{I_o} \quad (\text{บอกความแรงของความสัมพันธ์})$$
+              $$2)\ \textbf{Attributable Risk (AR หรือ RD)} = I_e - I_o \quad (\text{ความเสี่ยงส่วนเกินในผู้สัมผัส})$$
+              $$3)\ \textbf{AR\% (Attributable Fraction in Exposed)} = \frac{I_e - I_o}{I_e} \times 100 = \frac{\text{RR} - 1}{\text{RR}} \times 100$$
+              $$4)\ \textbf{Population Attributable Risk (PAR)} = I_T - I_o = \text{AR} \times P_e$$
+              $$5)\ \textbf{PAR\% (Population Attributable Fraction)} = \frac{I_T - I_o}{I_T} \times 100 = \frac{P_e(\text{RR} - 1)}{P_e(\text{RR} - 1) + 1} \times 100$$
+              <small>(โดย $P_e$ คือสัดส่วนผู้สัมผัสปัจจัยเสี่ยงในประชากรทั้งหมด)</small>
+            </div>
+            <p><strong>ตัวอย่างแทนค่าตัวเลขทีละขั้น:</strong> ติดตามคนสูบบุหรี่ $1,000$ คน เกิดโรคหัวใจ $80$ คน ($I_e = \frac{80}{1,000} = 0.080$ หรือ $80$ ต่อพัน) และคนไม่สูบบุหรี่ $2,000$ คน เกิดโรคหัวใจ $40$ คน ($I_o = \frac{40}{2,000} = 0.020$ หรือ $20$ ต่อพัน) รวมประชากรทั้งหมด $3,000$ คน เกิดโรคหัวใจ $120$ คน ($I_T = \frac{120}{3,000} = 0.040$ หรือ $40$ ต่อพัน, สัดส่วนคนสูบบุหรี่ $P_e = \frac{1,000}{3,000} = \frac{1}{3}$):</p>
+            <ul>
+              <li>$\text{RR} = \frac{80}{20} = \mathbf{4.00\text{ เท่า}}$</li>
+              <li>$\text{AR} = 80 - 20 = \mathbf{60\text{ ต่อ } 1,000\text{ คน}}$</li>
+              <li>$\text{AR\%} = \frac{60}{80} \times 100 = \mathbf{75.0\%}$ (ในกลุ่มคนสูบบุหรี่ โรคหัวใจที่เกิดขึ้นมีสาเหตุมาจากบุหรี่ $75\%$)</li>
+              <li>$\text{PAR} = I_T - I_o = 40 - 20 = \mathbf{20\text{ ต่อ } 1,000\text{ คน}}$ (หรือ $\text{AR} \times P_e = 60 \times \frac{1}{3} = 20$ ต่อพัน)</li>
+              <li>$\text{PAR\%} = \frac{20}{40} \times 100 = \mathbf{50.0\%}$ (ถ้ากำจัดการสูบบุหรี่ออกจากประชากรทั้งหมดได้ โรคหัวใจในประชากรทั้งหมดจะลดลง $50\%$)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calc Box 2: Unmatched vs Matched Case-Control OR -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="topic-card-title">
+            <span class="badge badge-indigo">CALCULATION GUIDE 2</span>
+            <span>วิธีคำนวณ Odds Ratio (OR) ใน Unmatched Case-Control vs. 1:1 Matched Case-Control (จุดที่คนงงบ่อยที่สุด!)</span>
+          </div>
+          <span class="badge badge-rose">ระวังตารางจับคู่ 1:1 Matched!</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4>1. Unmatched Case-Control Study (ไม่ได้จับคู่รายบุคคล)</h4>
+            <p>ใน Case-Control ผู้วิจัยเริ่มต้นจากการสุ่มผู้ป่วย (Cases, $a+c$) และผู้ไม่ป่วย (Controls, $b+d$) ตามจำนวนที่ผู้วิจัยกำหนดเอง (เช่น เก็บ Case 100 คน และ Control 100 คน) ดังนั้น <strong>สัดส่วนผู้ป่วยในตารางไม่ใช่ความชุกหรืออุบัติการณ์จริงในประชากร จึงห้ามคำนวณ $\text{RR} = \frac{a/(a+b)}{c/(c+d)}$ โดยเด็ดขาด!</strong> ต้องใช้ <strong>Odds Ratio ($\text{OR}$)</strong> เท่านั้น:</p>
+            <div class="formula-box">
+              $$\text{Odds ของการได้รับปัจจัยในกลุ่มผู้ป่วย (Cases)} = \frac{a / (a+c)}{c / (a+c)} = \frac{a}{c}$$
+              $$\text{Odds ของการได้รับปัจจัยในกลุ่มควบคุม (Controls)} = \frac{b / (b+d)}{d / (b+d)} = \frac{b}{d}$$
+              $$\textbf{Odds Ratio (OR)} = \frac{a / c}{b / d} = \mathbf{\frac{a \times d}{b \times c}} \quad (\text{ผลคูณไขว้ทแยงมุม})$$
+            </div>
+            <p><strong>ตัวอย่าง:</strong> ศึกษาผู้ป่วยข้อเข่าเสื่อม $100$ คน (อ้วน $a = 80$, ไม่อ้วน $c = 20$) เทียบกับผู้ไม่เป็นข้อเข่าเสื่อม $400$ คน (อ้วน $b = 200$, ไม่อ้วน $d = 200$):<br>
+            $$\text{OR} = \frac{a \times d}{b \times c} = \frac{80 \times 200}{200 \times 20} = \frac{16,000}{4,000} = \mathbf{4.00}$$</p>
+          </div>
+
+          <div>
+            <h4>2. 1:1 Matched Case-Control Study (จับคู่ 1 ต่อ 1)</h4>
+            <p>เมื่อจับคู่ Case 1 คน กับ Control 1 คน (เช่น อายุและเพศเดียวกัน) หน่วยในการวิเคราะห์จะเปลี่ยนจาก "จำนวนคน" เป็น <strong>"จำนวนคู่ (Number of Pairs)"</strong> ดังตารางนี้:</p>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>สถานะการได้รับปัจจัยของคู่<br>(Pair Exposure Status)</th>
+                    <th>Control ได้รับปัจจัย ($E^+$)</th>
+                    <th>Control ไม่ได้รับปัจจัย ($E^-$)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Case ได้รับปัจจัย ($E^+$)</strong></td>
+                    <td style="opacity:0.65;"><strong>$e$ (Concordant pair)</strong><br><small>ทั้ง Case และ Control ได้รับปัจจัยทั้งคู่ (ตัดทิ้ง ไม่คิด!)</small></td>
+                    <td style="background:rgba(16,185,129,0.15);font-weight:800;"><strong>$f$ (Discordant pair ★)</strong><br><small><strong>Case ได้รับปัจจัย แต่ Control ไม่ได้รับ</strong></small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Case ไม่ได้รับปัจจัย ($E^-$)</strong></td>
+                    <td style="background:rgba(244,63,94,0.15);font-weight:800;"><strong>$g$ (Discordant pair ★)</strong><br><small><strong>Case ไม่ได้รับปัจจัย แต่ Control ได้รับ</strong></small></td>
+                    <td style="opacity:0.65;"><strong>$h$ (Concordant pair)</strong><br><small>ทั้ง Case และ Control ไม่ได้รับปัจจัยทั้งคู่ (ตัดทิ้ง ไม่คิด!)</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="formula-box">
+              $$\textbf{Matched Odds Ratio } (\text{OR}_{\text{matched}}) = \mathbf{\frac{f}{g}} = \frac{\text{จำนวนคู่ที่ Case ได้รับปัจจัย แต่ Control ไม่ได้รับ}}{\text{จำนวนคู่ที่ Case ไม่ได้รับปัจจัย แต่ Control ได้รับ}}$$
+            </div>
+            <p><strong>ตัวอย่าง:</strong> ศึกษา 150 คู่ พบว่าทั้งคู่สูบบุหรี่ $e = 30$ คู่, <strong>Case สูบแต่ Control ไม่สูบ $f = 60$ คู่</strong>, <strong>Case ไม่สูบแต่ Control สูบ $g = 15$ คู่</strong>, ทั้งคู่ไม่สูบ $h = 45$ คู่:<br>
+            $$\text{OR}_{\text{matched}} = \frac{f}{g} = \frac{60}{15} = \mathbf{4.00} \quad (\text{ไม่ต้องเอา } 30 \text{ และ } 45 \text{ มาคำนวณ!})$$</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calc Box 3: Screening Test & Prevalence Shift Step-by-Step -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="topic-card-title">
+            <span class="badge badge-amber">CALCULATION GUIDE 3</span>
+            <span>วิธีคำนวณ Screening Test (Sens, Spec, PPV, NPV, คู่ตรงข้าม) และวิธีหา PPV เมื่อเปลี่ยนความชุก (Prevalence)</span>
+          </div>
+          <span class="badge badge-rose">บทที่ 4 (อ.อัครินทร์) • ออกสอบทุกปี!</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h4>1. เทคนิคจำทิศทางการหารในตาราง Screening Test</h4>
+            <p>เมื่อจัดตารางมาตรฐานโดยให้ <strong>คอลัมน์ซ้าย = เป็นโรคจริง ($D^+$)</strong>, <strong>คอลัมน์ขวา = ไม่เป็นโรคจริง ($D^-$)</strong>, <strong>แถวบน = ตรวจบวก ($T^+$)</strong>, <strong>แถวล่าง = ตรวจลบ ($T^-$)</strong>:</p>
+            <ul>
+              <li><strong>คิดตามแนวตั้ง (คอลัมน์) = คุณสมบัติของเครื่องมือตรวจ (ไม่ขึ้นกับ Prevalence):</strong>
+                <br>• คอลัมน์ซ้าย ($D^+$): $\textbf{Sensitivity} = \frac{TP}{TP + FN}$ และคู่ตรงข้าม $\textbf{False Negative Rate (FNR)} = \frac{FN}{TP + FN} = 1 - \text{Sens}$
+                <br>• คอลัมน์ขวา ($D^-$): $\textbf{Specificity} = \frac{TN}{FP + TN}$ และคู่ตรงข้าม $\textbf{False Positive Rate (FPR)} = \frac{FP}{FP + TN} = 1 - \text{Spec}$
+              </li>
+              <li><strong>คิดตามแนวนอน (แถว) = ค่าพยากรณ์ผลตรวจในผู้ป่วย (เปลี่ยนตาม Prevalence เสมอ!):</strong>
+                <br>• แถวบน ($T^+$): $\textbf{PPV} = P(D^+ \mid T^+) = \frac{TP}{TP + FP}$ และคู่ตรงข้ามคือ <strong>สัดส่วนคนไม่เป็นโรคในกลุ่มที่ตรวจบวก</strong> $P(D^- \mid T^+) = \frac{FP}{TP + FP} = \mathbf{1 - \text{PPV}}$ (ออกใน EPI LAB ข้อ 1!)
+                <br>• แถวล่าง ($T^-$): $\textbf{NPV} = P(D^- \mid T^-) = \frac{TN}{FN + TN}$ และคู่ตรงข้ามคือ <strong>โอกาสยังเป็นโรคทั้งที่ผลตรวจเป็นลบ</strong> $P(D^+ \mid T^-) = \frac{FN}{FN + TN} = \mathbf{1 - \text{NPV}}$ (ออกใน EPI LAB ข้อ 4 เรื่อง DVT!)
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h4>2. วิธีคำนวณ PPV และ NPV เมื่อโจทย์กำหนดความชุก (Prevalence) มาให้</h4>
+            <p>สมมติโจทย์บอกว่าชุดตรวจมี $\text{Sensitivity} = 80\%$ และ $\text{Specificity} = 90\%$ ถ้านำไปตรวจในประชากรที่มี <strong>ความชุก (Prevalence) $= 5\%$</strong> จงหา PPV และ NPV:</p>
+            <div class="formula-box">
+              <div class="formula-title">วิธีที่ 1: สมมติประชากร $N = 10,000$ คน (แนะนำที่สุดในห้องสอบ ไม่ผิดทศนิยม 100%!)</div>
+              <ol style="margin:4px 0;padding-left:18px;">
+                <li><strong>แยกคนเป็นโรคจริง ($D^+$) และไม่เป็นโรคจริง ($D^-$) จาก Prevalence $5\%$:</strong>
+                  <br>• เป็นโรคจริง ($D^+$) $= 5\% \times 10,000 = \mathbf{500\text{ คน}}$
+                  <br>• ไม่เป็นโรคจริง ($D^-$) $= 95\% \times 10,000 = \mathbf{9,500\text{ คน}}$
+                </li>
+                <li><strong>คำนวณคอลัมน์คนเป็นโรค ($D^+ = 500$ คน) ด้วย $\text{Sensitivity} = 80\%$:</strong>
+                  <br>• ตรวจพบผลบวกจริง ($TP$) $= 80\% \times 500 = \mathbf{400\text{ คน}}$
+                  <br>• ตรวจไม่พบ/ผลลบลวง ($FN$) $= 500 - 400 = \mathbf{100\text{ คน}}$
+                </li>
+                <li><strong>คำนวณคอลัมน์คนไม่เป็นโรค ($D^- = 9,500$ คน) ด้วย $\text{Specificity} = 90\%$:</strong>
+                  <br>• ตรวจได้ผลลบจริง ($TN$) $= 90\% \times 9,500 = \mathbf{8,550\text{ คน}}$
+                  <br>• ตรวจได้ผลบวกลวง ($FP$) $= 9,500 - 8,550 = \mathbf{950\text{ คน}}$
+                </li>
+                <li><strong>หารตามแนวนอนเพื่อตอบ PPV และ NPV:</strong>
+                  <br>• $\textbf{PPV} = \frac{TP}{TP + FP} = \frac{400}{400 + 950} = \frac{400}{1,350} = \mathbf{29.63\%}$
+                  <br>• $\textbf{NPV} = \frac{TN}{FN + TN} = \frac{8,550}{100 + 8,550} = \frac{8,550}{8,650} = \mathbf{98.84\%}$
+                </li>
+              </ol>
+            </div>
+            <div class="formula-box">
+              <div class="formula-title">วิธีที่ 2: ใช้สูตรของ Bayes โดยตรง (ให้คำตอบเท่ากันทุกทศนิยม)</div>
+              $$\text{PPV} = \frac{\text{Sens} \times \text{Prev}}{(\text{Sens} \times \text{Prev}) + (1 - \text{Spec})(1 - \text{Prev})} = \frac{0.80 \times 0.05}{(0.80 \times 0.05) + (0.10 \times 0.95)} = \frac{0.040}{0.040 + 0.095} = \mathbf{29.63\%}$$
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calc Box 4: Mantel-Haenszel Step-by-Step -->
+      <div class="topic-card">
+        <div class="topic-card-header">
+          <div class="topic-card-title">
+            <span class="badge badge-rose">CALCULATION GUIDE 4</span>
+            <span>วิธีแทนค่าสูตร Mantel-Haenszel ($\text{RR}_{\text{MH}}$ และ $\text{OR}_{\text{MH}}$) แบบแยกคิดทีละก้อน (ไม่งงสัญลักษณ์ $\sum$)</span>
+          </div>
+          <span class="badge badge-indigo">บทที่ 5 (อ.วิฑูรย์) • ใช้ทำข้อเขียนได้ทันที</span>
+        </div>
+
+        <p>หลายคนเห็นสัญลักษณ์ $\sum$ ในสูตร Mantel-Haenszel แล้วงง ความจริงคือ <strong>"แยกคิดชั้นที่ 1 เป็นก้อนที่ 1 และชั้นที่ 2 เป็นก้อนที่ 2 แล้วนำตัวตั้งบวกตัวตั้ง นำตัวหารบวกตัวหาร จากนั้นจับหารกันครั้งเดียวตอนจบ!"</strong></p>
+
+        <div class="grid-2">
+          <div>
+            <h4>1. สูตร Mantel-Haenszel สำหรับ Cohort Study ($\text{RR}_{\text{MH}}$)</h4>
+            <div class="formula-box">
+              <p style="margin:4px 0;">ในแต่ละชั้นย่อย (Stratum $i$ เช่น ชั้นที่ 1 = สูบบุหรี่, ชั้นที่ 2 = ไม่สูบบุหรี่):</p>
+              <ul>
+                <li>$a_i$ = จำนวนคนสัมผัสปัจจัยที่ป่วย, $\quad n_{1i} = (a_i + b_i)$ = จำนวนคนสัมผัสปัจจัยทั้งหมดในชั้นที่ $i$</li>
+                <li>$c_i$ = จำนวนคนไม่สัมผัสปัจจัยที่ป่วย, $\quad n_{0i} = (c_i + d_i)$ = จำนวนคนไม่สัมผัสปัจจัยทั้งหมดในชั้นที่ $i$</li>
+                <li>$N_i = n_{1i} + n_{0i}$ = จำนวนคนทั้งหมดในชั้นที่ $i$</li>
+              </ul>
+              $$\textbf{RR}_{\textbf{MH}} = \frac{\text{ก้อนบนชั้น 1} + \text{ก้อนบนชั้น 2}}{\text{ก้อนล่างชั้น 1} + \text{ก้อนล่างชั้น 2}} = \frac{\left(\frac{a_1 \times n_{01}}{N_1}\right) + \left(\frac{a_2 \times n_{02}}{N_2}\right)}{\left(\frac{c_1 \times n_{11}}{N_1}\right) + \left(\frac{c_2 \times n_{12}}{N_2}\right)}$$
+            </div>
+            <p><strong>ตัวอย่างแทนค่าจริง (จาก Exercise 1 สาร X กับมะเร็งปอด):</strong><br>
+            • <strong>ชั้นที่ 1 (สูบบุหรี่):</strong> $a_1 = 50, n_{11} = 10,000$; $c_1 = 350, n_{01} = 135,000$; รวมชั้นที่ 1 $N_1 = 145,000$<br>
+            • <strong>ชั้นที่ 2 (ไม่สูบบุหรี่):</strong> $a_2 = 150, n_{12} = 90,000$; $c_2 = 50, n_{02} = 65,000$; รวมชั้นที่ 2 $N_2 = 155,000$<br>
+            • <strong>คำนวณตัวตั้ง (เศษ):</strong>
+              $$\text{ก้อนบน 1} = \frac{50 \times 135,000}{145,000} = 46.552, \qquad \text{ก้อนบน 2} = \frac{150 \times 65,000}{155,000} = 62.903$$
+              $$\text{รวมตัวตั้ง (เศษ)} = 46.552 + 62.903 = \mathbf{109.455}$$
+            • <strong>คำนวณตัวหาร (ส่วน):</strong>
+              $$\text{ก้อนล่าง 1} = \frac{350 \times 10,000}{145,000} = 24.138, \qquad \text{ก้อนล่าง 2} = \frac{50 \times 90,000}{155,000} = 29.032$$
+              $$\text{รวมตัวหาร (ส่วน)} = 24.138 + 29.032 = \mathbf{53.170}$$
+            • <strong>จับหารกันตอนจบ:</strong>
+              $$\textbf{RR}_{\textbf{MH}} = \frac{109.455}{53.170} = \mathbf{2.059 \approx 2.06}$$</p>
+          </div>
+
+          <div>
+            <h4>2. สูตร Mantel-Haenszel สำหรับ Case-Control Study ($\text{OR}_{\text{MH}}$)</h4>
+            <div class="formula-box">
+              <p style="margin:4px 0;">จำง่ายมาก! คือการถ่วงน้ำหนักผลคูณไขว้ $\frac{a_i \times d_i}{N_i}$ หารด้วย $\frac{b_i \times c_i}{N_i}$ ของแต่ละชั้น:</p>
+              $$\textbf{OR}_{\textbf{MH}} = \frac{\left(\frac{a_1 \times d_1}{N_1}\right) + \left(\frac{a_2 \times d_2}{N_2}\right)}{\left(\frac{b_1 \times c_1}{N_1}\right) + \left(\frac{b_2 \times c_2}{N_2}\right)}$$
+            </div>
+            <p><strong>ตัวอย่างแทนค่าจริง (จากสไลด์ L11 เรื่องการใช้ถุงยางอนามัยกับโรค STD แยกตามจำนวนคู่นอน):</strong><br>
+            • <strong>ชั้นที่ 1 (คู่นอน $\ge 5$ คน):</strong> $a_1 = 45, b_1 = 225, c_1 = 5, d_1 = 20$, รวม $N_1 = 295$ ($\text{OR}_1 = \frac{45 \times 20}{225 \times 5} = 0.80$)<br>
+            • <strong>ชั้นที่ 2 (คู่นอน $&lt; 5$ คน):</strong> $a_2 = 4, b_2 = 100, c_2 = 20, d_2 = 400$, รวม $N_2 = 524$ ($\text{OR}_2 = \frac{4 \times 400}{100 \times 20} = 0.80$)<br>
+            • <strong>แทนค่าสูตร $\text{OR}_{\text{MH}}$:</strong>
+              $$\text{ตัวตั้ง (เศษ)} = \frac{45 \times 20}{295} + \frac{4 \times 400}{524} = 3.051 + 3.053 = \mathbf{6.104}$$
+              $$\text{ตัวหาร (ส่วน)} = \frac{225 \times 5}{295} + \frac{100 \times 20}{524} = 3.814 + 3.817 = \mathbf{7.631}$$
+              $$\textbf{OR}_{\textbf{MH}} = \frac{6.104}{7.631} = \mathbf{0.80}$$</p>
+            <div class="callout callout-exam" style="margin-top:10px;">
+              <div class="callout-title"><i class="fa-solid fa-bolt"></i> กฎลัดประหยัดเวลาในห้องสอบ 5 นาที!</div>
+              <p style="margin:0;">ถ้าคำนวณค่าประจำชั้นแล้วพบว่า <strong>$\text{RR}_1 = \text{RR}_2$ (เช่น ชั้นที่ 1 ได้ $1.00$ และชั้นที่ 2 ได้ $1.00$ เหมือนกัน)</strong> ค่าถ่วงน้ำหนัก <strong>$\text{RR}_{\text{MH}}$ จะต้องเท่ากับค่านั้น ($1.00$) เสมอ 100%</strong> โดยไม่ต้องเสียเวลากดเครื่องคิดเลขแยกก้อนยาวๆ เลย!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
 
     <!-- ===================================================== -->
@@ -2166,283 +2467,1212 @@
         <div class="section-header">
           <div class="section-icon emerald"><i class="fa-solid fa-clipboard-check"></i></div>
           <div class="section-title-group">
-            <span class="section-kicker">MODULE 06 • COMPLETE WORKSHEET &amp; EPI LAB SOLUTIONS</span>
-            <h2 class="section-title">เฉลยละเอียดแบบฝึกหัดในชั้นเรียน (Class Exercises &amp; EPI LAB ครบทุกชุด)</h2>
+            <span class="section-kicker">MODULE 06 • COMPLETE WORKSHEET &amp; EPI LAB SOLUTIONS (โจทย์จริงคำต่อคำ + วิธีคำนวณละเอียดทุกบรรทัด)</span>
+            <h2 class="section-title">โจทย์เต็มและเฉลยละเอียดแบบฝึกหัดในชั้นเรียนครบทั้ง 4 ชุด (Experimental, Association, EPI LAB Screening, Confounding)</h2>
           </div>
         </div>
 
-        <!-- Set 1: Experimental Study Exercise -->
-        <div class="topic-card">
+        <p style="margin-bottom:18px;">
+          รวบรวม <strong>โจทย์ต้นฉบับเต็มคำต่อคำ (Verbatim Problem Statements) พร้อมตารางข้อมูลและตัวเลือกครบทุกข้อ</strong> จากเอกสารแบบฝึกหัดในโฟลเดอร์วิชา <strong>3014708 วิธีการทางระบาดวิทยา (Final)</strong> ทั้ง 4 ชุด พร้อมแสดงวิธีตั้งตาราง แทนค่าสูตรคำนวณทีละบรรทัด และเหตุผลทางระบาดวิทยาสำหรับเขียนตอบในห้องสอบ
+        </p>
+
+        <!-- ============================================================ -->
+        <!-- WORKSHEET 1: EXERCISE EXPERIMENTAL STUDY 2025 (5 ข้อครบ)      -->
+        <!-- ============================================================ -->
+        <div class="topic-card" id="ws-experimental">
           <div class="topic-card-header">
             <div class="topic-card-title">
-              <span class="badge badge-indigo">WORKSHEET 1</span>
-              <span>เฉลย Exercise: Experimental Study (ศ.ดร.นพ.นรินทร์ • ข้อ 1–5)</span>
+              <span class="badge badge-indigo">WORKSHEET 1 (ครบ 5 ข้อ)</span>
+              <span>โจทย์เต็มและเฉลยละเอียด: Exercise Experimental Study (ศ.ดร.นพ.นรินทร์ หิรัญสุทธิกุล)</span>
             </div>
-            <span class="badge badge-emerald">ไฟล์ Exercise Experimental study.pdf</span>
+            <span class="badge badge-emerald">ไฟล์ Exercise Experimental Study MPH PhD Preventive.pdf</span>
           </div>
 
-          <div class="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:12%;">ข้อที่</th>
-                  <th style="width:40%;">สรุปโจทย์จากเอกสารเรียน</th>
-                  <th style="width:48%;">คำตอบและเหตุผลทางระบาดวิทยา (Key Answer)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>ข้อ 1</strong></td>
-                  <td>การศึกษาประสิทธิภาพของวัคซีนป้องกันไข้เลือดออกในเด็กนักเรียน โดยสุ่มโรงเรียน 20 แห่งให้ได้รับวัคซีน และอีก 20 แห่งได้รับยาหลอก (Placebo)</td>
-                  <td>
-                    • <strong>รูปแบบการศึกษา:</strong> <strong>Cluster Randomized Controlled Trial (Field Trial / Community-cluster RCT)</strong><br>
-                    • <strong>เหตุผล:</strong> เป็นการศึกษามาตรการป้องกันโรคในผู้ที่ยังไม่ป่วย (Preventive / Field trial) โดยหน่วยของการสุ่ม (Unit of randomization) คือ <strong>กลุ่ม/โรงเรียน (Cluster)</strong> ไม่ใช่รายบุคคล เพื่อลดปัญหาการปนเปื้อนและการบริหารจัดการในโรงเรียนเดียวกัน
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 2</strong></td>
-                  <td>การทดลองยาใหม่เทียบกับยามาตรฐานในผู้ป่วยความดันโลหิตสูง โดยทั้งผู้ป่วย แพทย์ผู้รักษา และผู้วัดความดันไม่ทราบว่าผู้ป่วยอยู่กลุ่มใด</td>
-                  <td>
-                    • <strong>รูปแบบการศึกษา:</strong> <strong>Triple-blinded Randomized Controlled Clinical Trial (Therapeutic trial)</strong><br>
-                    • <strong>ประโยชน์ของการปกปิด (Blinding):</strong><br>
-                    1. ปกปิดผู้ป่วย $\to$ ป้องกัน Placebo effect, Hawthorne effect และการเปลี่ยนพฤติกรรม/หาการรักษาเสริม<br>
-                    2. ปกปิดแพทย์ผู้รักษา $\to$ ป้องกัน <strong>Co-intervention bias</strong> (การดูแลหรือให้ยาอื่นเพิ่มเติมไม่เท่ากัน)<br>
-                    3. ปกปิดผู้ประเมินผล/นักสถิติ $\to$ ป้องกัน <strong>Ascertainment / Observer bias</strong> ในการวัดผลลัพธ์
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 3</strong></td>
-                  <td>การศึกษาเปรียบเทียบโปรแกรมออกกำลังกายลดน้ำหนักในโรงงาน A (ได้รับโปรแกรม) เทียบกับโรงงาน B (ไม่ได้รับโปรแกรม) โดยไม่ได้สุ่ม</td>
-                  <td>
-                    • <strong>รูปแบบการศึกษา:</strong> <strong>Quasi-experimental Study (Non-randomized controlled trial)</strong><br>
-                    • <strong>จุดอ่อนสำคัญ:</strong> ขาดการสุ่ม (No randomization) จึงเสี่ยงต่อ <strong>Selection bias และ Baseline Confounding</strong> (พนักงานโรงงาน A และ B อาจมีอายุ เพศ พื้นฐานสุขภาพ หรือสภาพแวดล้อมต่างกันตั้งแต่ต้น)
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 4</strong></td>
-                  <td>ในการทดลอง RCT ของยาลดไขมัน มีผู้ป่วยกลุ่มยาใหม่ $15\%$ ทนผลข้างเคียงไม่ได้จึงหยุดยา ส่วนกลุ่มควบคุมมีผู้ป่วยแอบไปซื้อยาลดไขมันกินเอง $10\%$ จะเกิดผลอย่างไร และควรวิเคราะห์แบบใด?</td>
-                  <td>
-                    • <strong>ปัญหาที่เกิดขึ้น:</strong> การหยุดยาในกลุ่มทดลองคือ <strong>Non-compliance</strong> ส่วนการที่กลุ่มควบคุมแอบรับการรักษาคือ <strong>Contamination</strong> ซึ่งทั้งสองอย่างทำให้ผลต่างระหว่างสองกลุ่มแคบลง (<strong>Dilutes treatment effect / Bias toward the null</strong>)<br>
-                    • <strong>วิธีวิเคราะห์หลัก:</strong> ต้องวิเคราะห์แบบ <strong>Intention-to-Treat (ITT)</strong> เป็นหลักเพื่อรักษาคุณสมบัติของ Randomization และสะท้อนประสิทธิผลในชีวิตจริง (Effectiveness) ควบคู่กับการรายงาน Per-Protocol (PP)
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 5</strong></td>
-                  <td>ยาลดความเสี่ยงโรคหลอดเลือดสมอง (Stroke) ลดอุบัติการณ์จาก $4.0\%$ ในกลุ่มยาหลอก เหลือ $2.0\%$ ในกลุ่มยาใหม่ ($p = 0.01$) จงคำนวณ RR, RRR, ARR และ NNT</td>
-                  <td>
-                    • $R_{\text{exp}} = 2.0\% = 0.02$, $R_{\text{control}} = 4.0\% = 0.04$<br>
-                    • $\text{RR} = \frac{0.02}{0.04} = \mathbf{0.50}$ (ลดความเสี่ยงลงเหลือครึ่งหนึ่ง)<br>
-                    • $\text{RRR} = 1 - 0.50 = \frac{0.04 - 0.02}{0.04} = \mathbf{50\%}$<br>
-                    • $\text{ARR} = 0.04 - 0.02 = \mathbf{0.02 \text{ (หรือ } 2.0\%)}$<br>
-                    • $\text{NNT} = \frac{1}{\text{ARR}} = \frac{1}{0.02} = \mathbf{50 \text{ คน}}$ (ต้องรักษาผู้ป่วย 50 คน จึงจะป้องกันการเกิด Stroke ได้ 1 ราย)
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- ข้อ 1 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 1 • ยาต้านไวรัสรักษาไข้หวัดในเด็ก</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              1. ในการศึกษาเพื่อประเมิน Efficacy ของยาต้านไวรัสชนิดใหม่ในการรักษาไข้หวัด ผู้วิจัยได้จ่ายยาดังกล่าวแก่เด็ก 100 คน อายุระหว่าง 2–8 ปี ที่ป่วยเป็นไข้หวัด และติดตามผลในอีก 1 สัปดาห์ต่อมาพบว่า เด็ก 90 คนหายจากไข้หวัด ผู้วิจัยสรุปว่ายาต้านไวรัสดังกล่าวได้ผลดีในการรักษาไข้หวัด<br>
+              <strong>1.1</strong> การศึกษานี้เป็นการศึกษาชนิดใด?<br>
+              <strong>1.2</strong> ท่านเห็นด้วยกับข้อสรุปของผู้วิจัยหรือไม่? เหตุผล?
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>1.1 ชนิดของการศึกษา:</strong> เป็นการศึกษาเชิงทดลองแบบไม่มีกลุ่มควบคุม (<strong>Uncontrolled Clinical Trial</strong> หรือ <strong>Pre-experimental / Single-group Quasi-experimental study</strong>) เนื่องจากผู้วิจัยเป็นผู้กำหนดให้สิ่งแทรกแซง (Assigned intervention คือจ่ายยาต้านไวรัส) และติดตามผลไปข้างหน้า (Prospective) แต่<strong>ไม่มีกลุ่มเปรียบเทียบ (No control group)</strong> และ<strong>ไม่มีการสุ่ม (No randomization)</strong></li>
+              <li><strong>1.2 เห็นด้วยกับข้อสรุปของผู้วิจัยหรือไม่?:</strong> <strong>ไม่เห็นด้วย</strong> ด้วยเหตุผลทางระบาดวิทยา 3 ประการ:
+                <ol>
+                  <li><strong>ขาดกลุ่มควบคุม (Lack of a control group):</strong> ทำให้ไม่สามารถเปรียบเทียบได้เลยว่าอัตราการหาย 90% ($90/100$) เกิดจากฤทธิ์ของยาต้านไวรัสจริง หรือหากไม่ได้รับยาเด็กก็จะหายในอัตราใกล้เคียงกันอยู่แล้ว</li>
+                  <li><strong>ธรรมชาติของโรคหายเองได้ (Natural history of disease / Self-limiting disease):</strong> โรคไข้หวัดทั่วไป (Common cold) เป็นโรคที่หายได้เองตามธรรมชาติภายในเวลา 7–10 วัน (Spontaneous resolution) การติดตามที่ 1 สัปดาห์จึงเป็นช่วงเวลาที่โรคหายเองอยู่แล้ว</li>
+                  <li><strong>ไม่สามารถแยกอิทธิพลของปัจจัยอื่นได้:</strong> เช่น การดูแลประคับประคองของผู้ปกครอง, <strong>Placebo effect</strong>, หรือปรากฏการณ์ถดถอยเข้าหาค่าเฉลี่ย (<strong>Regression to the mean</strong>)</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ข้อ 2 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 2 • การผ่าตัดรัดยางริดสีดวงทวาร (Rubber band ligation) vs. High fiber diet</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              2. แพทย์ของโรงพยาบาลแห่งหนึ่งศึกษาผลการรักษาริดสีดวงทวารด้วยการผ่าตัด rubber band ligation เปรียบเทียบกับการกิน high fiber diet โดยแบ่งผู้ป่วยริดสีดวงทวาร 200 ราย เป็น 2 กลุ่มๆ ละ 100 ราย โดยวิธี block randomization กลุ่ม A ได้รับการผ่าตัด rubber band ligation ส่วนกลุ่ม B ให้กิน high fiber diet ทุกวันเป็นเวลา 12 เดือน วัดผลโดยการถาม อาการปวดบวม บริเวณทวารหนัก ที่เวลา 12 เดือน หลังการรักษา พบว่าสัดส่วนของผู้ป่วยได้รับการผ่าตัด rubber band ligation ที่ไม่มีอาการปวดบวมสูงกว่าผู้ป่วยที่กิน high fiber diet อย่างมีนัยสำคัญทางสถิติ ($p\text{-value} &lt; 0.01$)<br>
+              <strong>2.1</strong> การศึกษานี้เป็นการศึกษาชนิดใด?<br>
+              <strong>2.2</strong> อะไรคือ exposure หรือ intervention?<br>
+              <strong>2.3</strong> อะไรคือ outcome ของการศึกษานี้?<br>
+              <strong>2.4</strong> การเลือก outcome มีข้อดี ข้อเสีย อย่างไร?<br>
+              <strong>2.5</strong> ผู้วิจัยสรุปว่า การรักษาริดสีดวงทวารโดยการผ่าตัด rubber band ligation ให้ผลดีกว่า การกิน high fiber diet ท่านเห็นด้วยหรือไม่? เหตุผล?
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>2.1 ชนิดของการศึกษา:</strong> <strong>Randomized Controlled Trial (RCT)</strong> (หรือ Unblinded / Open-label Randomized Controlled Clinical Trial) เพราะมีครบทั้ง Assigned intervention, Control group, และ Randomization (ด้วยวิธี Block randomization)</li>
+              <li><strong>2.2 Exposure หรือ Intervention:</strong> วิธีการรักษาริดสีดวงทวาร ได้แก่ <strong>การผ่าตัดรัดยางริดสีดวงทวาร (Rubber band ligation)</strong> ในกลุ่มทดลอง (กลุ่ม A) เปรียบเทียบกับ <strong>การรับประทานอาหารกากใยสูง (High fiber diet)</strong> ในกลุ่มเปรียบเทียบ (กลุ่ม B)</li>
+              <li><strong>2.3 Outcome ของการศึกษานี้:</strong> <strong>การไม่มีอาการปวดบวมบริเวณทวารหนัก (Absence of anal pain and swelling) ณ เวลา 12 เดือนหลังการรักษา</strong> จากการซักถามผู้ป่วย</li>
+              <li><strong>2.4 ข้อดีและข้อเสียของการเลือก Outcome นี้:</strong>
+                <ul>
+                  <li><strong>ข้อดี:</strong> เป็นผลลัพธ์ที่มีความหมายต่อผู้ป่วยโดยตรง (Patient-reported outcome / Symptomatic relief) วัดง่าย ไม่รุกล้ำ (Non-invasive) ประหยัดค่าใช้จ่าย และติดตามที่ 12 เดือนช่วยให้เห็นผลในระยะยาว</li>
+                  <li><strong>ข้อเสีย:</strong> เป็น <strong>Soft / Subjective outcome</strong> (อาศัยความรู้สึกและการรายงานของผู้ป่วย) ซึ่งเมื่อทำร่วมกับการศึกษาที่ไม่สามารถปกปิดวิธีรักษาได้ (Open-label / Unblinded เพราะผู้ป่วยย่อมรู้ตัวว่าถูกผ่าตัดหรือได้กินผัก) จะเสี่ยงสูงมากต่อ <strong>Information / Reporting bias</strong> และ <strong>Placebo effect</strong> (ผู้ป่วยที่ได้รับการผ่าตัดอาจรู้สึกว่าได้รับการรักษาใหญ่แล้ว จึงรายงานอาการดีขึ้นมากกว่า) อีกทั้งยังขาด <strong>Hard / Objective outcomes</strong> ที่สำคัญของโรคริดสีดวงทวาร เช่น การตรวจร่างกาย/ส่องกล้องดูว่าหัวริดสีดวงยุบจริงหรือไม่ (Anatomical cure), อาการถ่ายเป็นเลือด (Bleeding), อัตราการกลับเป็นซ้ำ (Recurrence), และภาวะแทรกซ้อนจากการผ่าตัด</li>
+                </ul>
+              </li>
+              <li><strong>2.5 เห็นด้วยกับข้อสรุปของผู้วิจัยหรือไม่?:</strong> <strong>ยังไม่เห็นด้วย (ไม่ควรด่วนสรุป)</strong> เพราะ:
+                <ol>
+                  <li><strong>Information Bias จาก Subjective Outcome ที่ไม่ได้ทำ Blinding:</strong> การวัดเพียง "ถามอาการปวดบวม" โดยไม่ปกปิดผู้ป่วยและผู้ประเมินผล ทำให้ผลลัพธ์เอนเอียงเข้าข้างกลุ่มผ่าตัดได้</li>
+                  <li><strong>Compliance / Adherence Bias ในกลุ่ม High Fiber Diet:</strong> การให้ผู้ป่วยกินอาหารกากใยสูงต่อเนื่องทุกวันนานถึง 12 เดือน มักมีปัญหาความร่วมมือต่ำ (Low compliance) ทำให้ประสิทธิผลของกลุ่ม B ดูต่ำกว่าความเป็นจริง</li>
+                  <li><strong>ขาดการประเมินภาวะแทรกซ้อนและความคุ้มค่า:</strong> การผ่าตัดมีความเสี่ยงต่อภาวะแทรกซ้อน (เช่น เลือดออก ติดเชื้อ ปวดหลังทำ) และผู้วิจัยรายงานเพียง $p &lt; 0.01$ (Statistical significance) แต่ไม่ได้รายงานขนาดผลต่าง ($\text{RR}, \text{ARR}, \text{NNT}, 95\%\text{ CI}$) เพื่อประเมิน Clinical significance</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ข้อ 3 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 3 • ยา Mefloquine ป้องกันมาลาเรียในคนทำไร่ อ.อุ้มผาง</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              3. ในการศึกษาประสิทธิผลของยา mefloquine ในการป้องกันมาลาเรียในตัวอย่าง 1000 คน ที่ทำไร่ในอำเภออุ้มผาง จังหวัดตาก ซึ่งเป็น hyperendemic area ของมาลาเรีย ผู้วิจัยแบ่งตัวอย่างเป็น 2 กลุ่ม กลุ่มละ 500 คน โดยวิธี block randomization โดยกลุ่มทดลอง 500 คน ได้ยา mefloquine 1 เม็ดสัปดาห์ละครั้ง ส่วนกลุ่มควบคุม 500 คน ไม่ได้ยาอะไร ผู้วิจัยติดตามวัดผลการเกิดมาลาเรียในตัวอย่างทั้ง 2 กลุ่มเป็นเวลา 1 ปี<br>
+              <strong>3.1</strong> การศึกษาดังกล่าวมีโอกาสเกิดอคติในข้อใดมากที่สุด?<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;A. Selection bias &nbsp;&nbsp;&nbsp; B. Contamination &nbsp;&nbsp;&nbsp; C. Co-intervention &nbsp;&nbsp;&nbsp; D. Publication bias &nbsp;&nbsp;&nbsp; E. Differential recall bias<br>
+              <strong>3.2</strong> ถ้าท่านจะทำการศึกษาใหม่ ท่านจะป้องกันอคติดังกล่าวอย่างไร?<br>
+              <strong>3.3</strong> อคติจากการให้ Intervention ใน Experimental study มีกี่ชนิด? แต่ละชนิดแตกต่างกันอย่างไร?
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>3.1 ตอบข้อ B. Contamination (อคติจากการปนเปื้อน):</strong><br>
+                <strong>เหตุผล:</strong> เนื่องจากกลุ่มตัวอย่างทั้ง 1,000 คนทำไร่อยู่ในพื้นที่เดียวกัน (อ.อุ้มผาง ซึ่งเป็นพื้นที่ระบาดรุนแรง Hyperendemic area) และการศึกษานี้ไม่ได้ใช้ยาหลอก (กลุ่มควบคุมไม่ได้ยาอะไรเลย) เมื่อคนในกลุ่มควบคุมรู้ตัวว่าไม่ได้รับยาและกลัวป่วยเป็นมาลาเรีย จึงมีโอกาสสูงมากที่จะ<strong>ไปขอยา แบ่งยา Mefloquine จากเพื่อน/ญาติในกลุ่มทดลอง หรือไปหาซื้อยา Mefloquine มากินเอง</strong> (ทำให้กลุ่มควบคุมได้รับ Intervention ของกลุ่มทดลอง ส่งผลให้ความแตกต่างของการเกิดมาลาเรียระหว่างสองกลุ่มลดลง หรือเกิด <strong>Bias toward the null</strong>)
+              </li>
+              <li><strong>3.2 วิธีป้องกันอคติดังกล่าวหากทำการศึกษาใหม่ (3 แนวทางหลัก):</strong>
+                <ol>
+                  <li><strong>ใช้ยาหลอกและการปกปิด (Placebo-controlled Double-blinded design):</strong> ให้กลุ่มควบคุมได้รับยาหลอก (Placebo) ที่มีรูปร่าง สี ขนาด และรสชาติเหมือนยา Mefloquine ทุกประการ สัปดาห์ละ 1 เม็ด เพื่อไม่ให้ผู้เข้าร่วมวิจัยทราบว่าตนเองอยู่กลุ่มใด</li>
+                  <li><strong>ใช้การสุ่มระดับกลุ่ม/หมู่บ้าน (Cluster Randomization):</strong> เปลี่ยนหน่วยการสุ่มจากรายบุคคลในพื้นที่เดียวกัน เป็นการสุ่มแยกตามหมู่บ้านหรือไร่ที่อยู่ห่างกัน (Cluster RCT) เพื่อป้องกันไม่ให้กลุ่มทดลองและกลุ่มควบคุมนำยามาแบ่งปันกัน</li>
+                  <li><strong>การกำกับการกินยาต่อหน้า (Directly Observed Therapy: DOT) และการตรวจวัดระดับยา:</strong> ให้เจ้าหน้าที่จ่ายยาและดูผู้เข้าร่วมกลืนยาต่อหน้าสัปดาห์ละครั้ง พร้อมสุ่มตรวจระดับยาในเลือด/ปัสสาวะเพื่อตรวจสอบทั้ง Compliance และ Contamination</li>
+                </ol>
+              </li>
+              <li><strong>3.3 อคติจากการให้ Intervention ใน Experimental study มี 5 ชนิด แตกต่างกันดังนี้:</strong>
+                <ol>
+                  <li><strong>Contamination (การปนเปื้อน):</strong> กลุ่มควบคุม (Control group) แอบได้รับสิ่งแทรกแซงหลัก (Intervention) ของกลุ่มทดลอง ทำให้ผลต่างระหว่างสองกลุ่มแคบลงกว่าความจริง (Dilutes effect toward the null)</li>
+                  <li><strong>Co-intervention (การได้รับมาตรการเสริมอื่นไม่เท่ากัน):</strong> กลุ่มใดกลุ่มหนึ่งได้รับการดูแล การรักษาอื่น หรือมาตรการป้องกันเสริมอื่นๆ นอกเหนือจากที่กำหนดไว้ในโปรโตคอลไม่เท่ากัน (เช่น กลุ่มไม่ได้ยากลัวมาลาเรียจึงนอนกางมุ้งชุบสารเคมีและทายากันยุงมากกว่ากลุ่มได้ยา)</li>
+                  <li><strong>Compliance / Adherence bias (ความร่วมมือในการรักษาไม่เท่ากัน):</strong> ผู้เข้าร่วมในกลุ่มทดลองไม่ปฏิบัติตามแผนการรักษา (เช่น ลืมกินยา หรือหยุดยาเพราะผลข้างเคียงคลื่นไส้เวียนศีรษะจาก Mefloquine) ทำให้ผลของยาดูต่ำกว่าฤทธิ์ที่แท้จริง</li>
+                  <li><strong>Hawthorne effect:</strong> ผู้เข้าร่วมวิจัยทั้งสองกลุ่มเปลี่ยนพฤติกรรมสุขภาพไปในทางที่ดีขึ้น เพราะรู้ตัวว่ากำลังถูกสังเกตหรือเข้าร่วมโครงการวิจัย</li>
+                  <li><strong>Placebo effect:</strong> การเปลี่ยนแปลงของอาการหรือผลลัพธ์ที่เกิดจากความเชื่อหรือความคาดหวังทางจิตวิทยาของผู้ป่วยเมื่อได้รับยาหรือการรักษา</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ข้อ 4 (คำนวณ NNT ละเอียด!) -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-rose">ข้อที่ 4 • คำนวณ NNT ของยา Peramivir vs. Oseltamivir (แสดงวิธีทำละเอียดทีละขั้น!)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              4. ในการศึกษาประสิทธิผลของยา Peramivir ในการรักษา โรคไข้หวัดใหญ่ H1N1 2009 เปรียบเทียบกับยา Oseltamivir พบว่าผู้ป่วยโรคไข้หวัด 100 ราย ที่ได้รับยา Peramivir และ 80 ราย ที่ได้รับยา Oseltamivir หาย 90 ราย และ 64 ราย ตามลำดับ เมื่อติดตามการรักษาเป็นเวลานาน 2 สัปดาห์<br>
+              <strong>คำถาม:</strong> จงคำนวณ NNT (number needed to treat) ของยา Peramivir
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยและวิธีคำนวณทีละขั้น (คำนวณได้ 2 วิธี ได้คำตอบเท่ากัน 100%):</strong></p>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>กลุ่มการรักษา (Intervention)</th>
+                    <th>หายป่วย (Cured)</th>
+                    <th>ไม่หายป่วย (Not Cured / Failure)</th>
+                    <th>รวมจำนวนผู้ป่วย ($N$)</th>
+                    <th>อัตราการหาย (Cure Rate)</th>
+                    <th>อัตราการไม่หาย (Failure Risk)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. ยาใหม่ Peramivir (Experimental)</strong></td>
+                    <td>$90$ ราย</td>
+                    <td>$100 - 90 = 10$ ราย</td>
+                    <td>$100$ ราย</td>
+                    <td>$\frac{90}{100} = 0.90 \quad (\mathbf{90.0\%})$</td>
+                    <td>$R_e = \frac{10}{100} = 0.10 \quad (\mathbf{10.0\%})$</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. ยามาตรฐาน Oseltamivir (Control)</strong></td>
+                    <td>$64$ ราย</td>
+                    <td>$80 - 64 = 16$ ราย</td>
+                    <td>$80$ ราย</td>
+                    <td>$\frac{64}{80} = 0.80 \quad (\mathbf{80.0\%})$</td>
+                    <td>$R_o = \frac{16}{80} = 0.20 \quad (\mathbf{20.0\%})$</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid-2">
+              <div class="formula-box">
+                <div class="formula-title">วิธีที่ 1: คำนวณจากอัตราการหายป่วย (Cure Rate)</div>
+                <p style="margin:4px 0;">
+                  • อัตราการหายในกลุ่มยา Peramivir $= \frac{90}{100} = \mathbf{0.90}$ ($90\%$)
+                  <br>• อัตราการหายในกลุ่มยา Oseltamivir $= \frac{64}{80} = \mathbf{0.80}$ ($80\%$)
+                  <br>• ผลต่างอัตราการหายสัมบูรณ์ ($\text{ARR}$ หรือ $\text{ABI}$) $= 0.90 - 0.80 = \mathbf{0.10}$ (หรือ $10\%$)
+                  <br>• แทนค่าสูตร $\text{NNT}$:
+                  $$\text{NNT} = \frac{1}{\text{ARR}} = \frac{1}{0.10} = \mathbf{10\text{ ราย}}$$
+                </p>
+              </div>
+              <div class="formula-box">
+                <div class="formula-title">วิธีที่ 2: คำนวณจากความเสี่ยงที่จะไม่หายป่วย (Failure Risk)</div>
+                <p style="margin:4px 0;">
+                  • ความเสี่ยงไม่หายในกลุ่ม Peramivir ($R_e$) $= \frac{10}{100} = \mathbf{0.10}$ ($10\%$)
+                  <br>• ความเสี่ยงไม่หายในกลุ่ม Oseltamivir ($R_o$) $= \frac{16}{80} = \mathbf{0.20}$ ($20\%$)
+                  <br>• $\text{ARR} = R_o - R_e = 0.20 - 0.10 = \mathbf{0.10}$ (และ $\text{RR} = \frac{0.10}{0.20} = 0.50, \text{RRR} = 50\%$)
+                  <br>• แทนค่าสูตร $\text{NNT}$:
+                  $$\text{NNT} = \frac{1}{\text{ARR}} = \frac{1}{0.10} = \mathbf{10\text{ ราย}}$$
+                </p>
+              </div>
+            </div>
+            <p style="margin:6px 0;"><strong>📌 การแปลผล (ต้องเขียนสรุปท้ายคำตอบเสมอ):</strong> ต้องรักษาผู้ป่วยโรคไข้หวัดใหญ่ H1N1 2009 ด้วยยา Peramivir จำนวน <strong>10 ราย</strong> (แทนการรักษาด้วยยา Oseltamivir) ในระยะเวลา 2 สัปดาห์ จึงจะช่วยให้ผู้ป่วยหายจากโรคเพิ่มขึ้น <strong>1 ราย</strong></p>
+          </div>
+
+          <!-- ข้อ 5 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 5 • เปรียบเทียบ RCT vs. Concurrent Cohort Study</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              5. อะไรคือข้อที่เหมือนกัน และต่างกันของการศึกษาทางระบาดวิทยาชนิด Randomized controlled clinical trial และ Concurrent cohort study?
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>สิ่งที่เหมือนกัน (Similarities) 4 ประการ:</strong>
+                <ol>
+                  <li>เป็นการศึกษาเชิงวิเคราะห์แบบติดตามไปข้างหน้า (<strong>Prospective / Longitudinal analytic study</strong>) จากเหตุ (Exposure/Intervention) ไปหาผล (Outcome) เหมือนกัน</li>
+                  <li>กลุ่มตัวอย่างทั้งสองกลุ่มต้อง <strong>ยังไม่เกิดโรคหรือผลลัพธ์ที่สนใจ ณ จุดเริ่มต้นของการศึกษา (Free of outcome at baseline)</strong> เหมือนกัน</li>
+                  <li>มี <strong>ลำดับเวลาก่อน-หลังชัดเจน (Clear Temporal Relationship)</strong> ว่าปัจจัยเกิดขึ้นก่อนโรค</li>
+                  <li>สามารถคำนวณอุบัติการณ์ (<strong>Incidence proportion / Incidence rate</strong>), <strong>Relative Risk ($\text{RR}$)</strong>, และ <strong>Risk Difference ($\text{RD} / \text{AR}$)</strong> ได้โดยตรงเหมือนกัน</li>
+                </ol>
+              </li>
+              <li><strong>สิ่งที่แตกต่างกัน (Differences):</strong></li>
+            </ul>
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ประเด็นเปรียบเทียบ</th>
+                    <th>Randomized Controlled Clinical Trial (RCT)</th>
+                    <th>Concurrent (Prospective) Cohort Study</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. การกำหนดปัจจัย (Intervention vs. Exposure) ★สำคัญที่สุด</strong></td>
+                    <td><strong>ผู้วิจัยเป็นผู้กำหนด/จัดสรรสิ่งแทรกแซงให้กลุ่มตัวอย่าง (Assigned intervention / Manipulation)</strong></td>
+                    <td><strong>ผู้วิจัยไม่ได้กำหนดปัจจัยเอง (Unassigned exposure / Observational)</strong> ผู้เข้าร่วมเลือกสัมผัสปัจจัยเองตามธรรมชาติ</td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. การสุ่มเข้ากลุ่ม (Randomization) &amp; ตัวแปรกวน</strong></td>
+                    <td><strong>มีการสุ่ม (Randomization)</strong> ทำให้ควบคุมได้ทั้ง <strong>Known และ Unknown confounders</strong> ให้สมดุลกันตั้งแต่เริ่มต้น</td>
+                    <td><strong>ไม่มีการสุ่ม (No randomization)</strong> เสี่ยงสูงต่อ Baseline confounding และ Selection bias ต้องควบคุมด้วยวิธีทางสถิติ</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. การปกปิด (Blinding / Masking)</strong></td>
+                    <td>สามารถทำ <strong>Single, Double หรือ Triple blinding</strong> ได้ง่าย (เช่น ใช้ยาหลอก) เพื่อลด Information bias</td>
+                    <td>โดยทั่วไปไม่สามารถทำ Blinding ผู้เข้าร่วมวิจัยได้ (เพราะผู้เข้าร่วมรู้ว่าตนเองสูบบุหรี่หรือทำงานสัมผัสสารใด)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. จริยธรรมและสิ่งที่ศึกษาได้ (Ethics &amp; Feasibility)</strong></td>
+                    <td>ศึกษาได้เฉพาะสิ่งที่คาดว่าเป็นประโยชน์ (ยา วัคซีน วิธีรักษา) <strong>ห้ามศึกษาปัจจัยที่เป็นอันตราย/สารพิษ</strong></td>
+                    <td>สามารถศึกษาปัจจัยเสี่ยงที่เป็นอันตรายต่อสุขภาพได้ (เช่น บุหรี่ สารก่อมะเร็ง มลพิษในโรงงาน)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. Internal vs. External Validity</strong></td>
+                    <td><strong>Internal validity สูงที่สุด</strong> แต่ External validity (Generalizability) อาจจำกัดเพราะเกณฑ์คัดเข้าเข้มงวด</td>
+                    <td>Internal validity ต่ำกว่า RCT แต่สะท้อนประชากรในโลกความจริง (<strong>External validity สูงกว่า</strong>)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
-        <!-- Set 2: Measurement of Association Exercise -->
-        <div class="topic-card">
+        <!-- ============================================================ -->
+        <!-- WORKSHEET 2: EXERCISE MEASUREMENT OF ASSOCIATION (5 ข้อครบ)  -->
+        <!-- ============================================================ -->
+        <div class="topic-card" id="ws-association">
           <div class="topic-card-header">
             <div class="topic-card-title">
-              <span class="badge badge-indigo">WORKSHEET 2</span>
-              <span>เฉลย Exercise: Measurement of Association &amp; Causation (ศ.ดร.นพ.นรินทร์ • ข้อ 1–5)</span>
+              <span class="badge badge-indigo">WORKSHEET 2 (ครบ 5 ข้อ)</span>
+              <span>โจทย์เต็มและเฉลยละเอียด: Exercise Measurement of Association and Causation (ศ.ดร.นพ.นรินทร์)</span>
             </div>
-            <span class="badge badge-emerald">ไฟล์ Exercise Measurement of association.pdf</span>
+            <span class="badge badge-emerald">ไฟล์ Exercise Measurement of Association MPH PhD Preventive.pdf</span>
           </div>
 
-          <div class="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:12%;">ข้อที่</th>
-                  <th style="width:40%;">สรุปโจทย์จากเอกสารเรียน</th>
-                  <th style="width:48%;">วิธีคำนวณและคำตอบ (Step-by-Step Solution)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>ข้อ 1</strong></td>
-                  <td>Cohort study ติดตามผู้สูบบุหรี่ $1,000$ คน เกิดโรคหัวใจขาดเลือด (CHD) $80$ คน และผู้ไม่สูบบุหรี่ $2,000$ คน เกิด CHD $40$ คน ในเวลา 5 ปี จงคำนวณ RR, AR (RD), AR% และ PAR (เมื่อความชุกการสูบบุหรี่ในประชากรคือ $1/3$)</td>
-                  <td>
-                    • $R_e = \frac{80}{1000} = 0.080$ ($80$ ต่อพัน), $R_o = \frac{40}{2000} = 0.020$ ($20$ ต่อพัน), $R_{\text{total}} = \frac{120}{3000} = 0.040$<br>
-                    • <strong>$\text{RR}$</strong> $= \frac{0.080}{0.020} = \mathbf{4.00}$ (ผู้สูบบุหรี่เสี่ยงเกิด CHD เป็น $4$ เท่าของผู้ไม่สูบบุหรี่)<br>
-                    • <strong>$\text{AR}$ (หรือ $\text{RD}$)</strong> $= R_e - R_o = 0.080 - 0.020 = \mathbf{0.060}$ ($60$ ต่อ $1,000$ คนใน 5 ปี)<br>
-                    • <strong>$\text{AR\%}$ ($\text{AFE}$)</strong> $= \frac{0.060}{0.080} \times 100 = \frac{4 - 1}{4} \times 100 = \mathbf{75.0\%}$<br>
-                    • <strong>$\text{PAR}$</strong> $= R_t - R_o = 0.040 - 0.020 = \mathbf{0.020}$ ($20$ ต่อ $1,000$ คน) และ <strong>$\text{PAR\%}$</strong> $= \frac{0.020}{0.040} \times 100 = \mathbf{50.0\%}$
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 2</strong></td>
-                  <td>Case-Control study ศึกษามะเร็งหลอดอาหาร (Cases $200$ คน: ดื่มเหล้าหนัก $120$ คน, ไม่ดื่ม $80$ คน) เทียบกับ Controls $400$ คน (ดื่มเหล้าหนัก $80$ คน, ไม่ดื่ม $320$ คน) จงหาค่าความสัมพันธ์ที่เหมาะสม</td>
-                  <td>
-                    • การศึกษาแบบ Case-Control ไม่สามารถคำนวณอุบัติการณ์ ($R_e, R_o$) โดยตรงได้ จึงต้องใช้ <strong>Odds Ratio ($\text{OR}$)</strong><br>
-                    • $a = 120, b = 80, c = 80, d = 320$<br>
-                    • <strong>$\text{OR} = \frac{a \times d}{b \times c} = \frac{120 \times 320}{80 \times 80} = \frac{38,400}{6,400} = \mathbf{6.00}$</strong><br>
-                    • <strong>แปลผล:</strong> ผู้ป่วยมะเร็งหลอดอาหารมีโอกาส (Odds) ที่จะมีประวัติดื่มเหล้าหนักเป็น $6.0$ เท่าของผู้ที่ไม่เป็นมะเร็งหลอดอาหาร
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 3</strong></td>
-                  <td>Matched Case-Control study (จับคู่ 1:1 จำนวน $150$ คู่):<br>
-                  • ทั้งคู่สัมผัสปัจจัย ($e$) $= 30$ คู่<br>
-                  • Case สัมผัส แต่ Control ไม่สัมผัส ($f$) $= 60$ คู่<br>
-                  • Case ไม่สัมผัส แต่ Control สัมผัส ($g$) $= 15$ คู่<br>
-                  • ทั้งคู่ไม่สัมผัส ($h$) $= 45$ คู่</td>
-                  <td>
-                    • ใน 1:1 Matched Case-Control คำนวณจาก <strong>คู่ที่ผลต่างกัน (Discordant pairs: $f$ และ $g$) เท่านั้น!</strong><br>
-                    • <strong>$\text{OR}_{\text{matched}} = \frac{f}{g} = \frac{60}{15} = \mathbf{4.00}$</strong><br>
-                    • (ระวังหลอก: ห้ามนำช่อง $30$ หรือ $45$ ซึ่งเป็น Concordant pairs มาคำนวณเป็นอันขาด!)
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 4</strong></td>
-                  <td>Cross-sectional survey สำรวจพนักงานออฟฟิศ $500$ คน พบคนนั่งทำงาน $&gt; 8$ ชม./วัน จำนวน $200$ คน มีอาการปวดหลัง $80$ คน ส่วนคนนั่ง $\le 8$ ชม./วัน จำนวน $300$ คน มีอาการปวดหลัง $60$ คน</td>
-                  <td>
-                    • ความชุกในกลุ่มนั่ง $&gt; 8$ ชม. ($P_e$) $= \frac{80}{200} = 40.0\%$ ($a=80, b=120$)<br>
-                    • ความชุกในกลุ่มนั่ง $\le 8$ ชม. ($P_o$) $= \frac{60}{300} = 20.0\%$ ($c=60, d=240$)<br>
-                    • <strong>Prevalence Ratio ($\text{PR}$)</strong> $= \frac{40\%}{20\%} = \mathbf{2.00}$<br>
-                    • <strong>Prevalence Odds Ratio ($\text{POR}$)</strong> $= \frac{80 \times 240}{120 \times 60} = \frac{19,200}{7,200} = \mathbf{2.67}$<br>
-                    • <strong>ข้อจำกัดในการสรุปสาเหตุ:</strong> เป็น Cross-sectional study ซึ่งวัดปัจจัยและโรคพร้อมกัน จึง<strong>ขาดเกณฑ์ Temporality</strong> (ไม่ทราบว่านั่งนานก่อนแล้วปวดหลัง หรือปวดหลังอยู่แล้วจึงลุกเดินไม่ค่อยได้)
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>ข้อ 5</strong></td>
-                  <td>เปรียบเทียบเกณฑ์ของ Bradford Hill ข้อใดเป็น <strong>Necessary criterion</strong> เพียงข้อเดียว และเมื่อใดที่ $\text{OR}$ จะมีค่าใกล้เคียงกับ $\text{RR}$?</td>
-                  <td>
-                    • <strong>Necessary criterion เพียงข้อเดียวของ Bradford Hill:</strong> <strong>Temporality (Temporal relationship)</strong> คือสาเหตุต้องเกิดก่อนผลลัพธ์เสมอ<br>
-                    • <strong>เงื่อนไขที่ $\text{OR} \approx \text{RR}$:</strong> เมื่อโรคที่ศึกษามีอุบัติการณ์/ความชุกต่ำ (<strong>Rare disease assumption</strong> โดยทั่วไปความชุกหรืออุบัติการณ์ $&lt; 5-10\%$) ทำให้ $a \ll b$ และ $c \ll d$ ดังนั้น $\frac{a/(a+b)}{c/(c+d)} \approx \frac{a/b}{c/d} = \frac{ad}{bc}$
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- ข้อ 1 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 1 • วัคซีนป้องกันไข้หวัดใหญ่ในผู้สูงอายุ (Confounding by Indication &amp; Outcome Mismatch)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              1. นายแพทย์ ก. ศึกษาประสิทธิผลของวัคซีนป้องกันไข้หวัดใหญ่ ในการป้องกันการเจ็บป่วยจนต้องเข้าโรงพยาบาลและการตายในผู้สูงอายุที่เกิดจากไข้หวัดใหญ่ โดยการค้นข้อมูลผู้สูงอายุ ที่ได้รับและไม่ได้รับวัคซีนป้องกันไข้หวัดใหญ่ จากเวชระเบียนโรงพยาบาล ในช่วง 1 ปีที่ผ่านมา แล้วติดตามต่อไปอีกเป็นเวลา 2 ปี ติดตามวัดจำนวนผู้สูงอายุที่ป่วยจนต้องเข้าโรงพยาบาล และการตายจากทุกสาเหตุในกลุ่มตัวอย่างทั้ง 2 กลุ่ม พบว่าอัตราป่วยจนต้องเข้าโรงพยาบาลและอัตราตายในกลุ่มผู้สูงอายุที่ได้รับวัคซีนสูงกว่ากลุ่มผู้สูงอายุที่ไม่ได้รับวัคซีนอย่างมีนัยสำคัญทางสถิติ ($p &lt; 0.05$)<br>
+              <strong>1.1</strong> การศึกษานี้เป็นการศึกษาชนิดใด?<br>
+              <strong>1.2</strong> ผู้วิจัยสรุปว่าผู้สูงอายุไม่ควรได้รับวัคซีนป้องกันไข้หวัดใหญ่ ท่านเห็นด้วยหรือไม่? เหตุผล?
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>1.1 ชนิดของการศึกษา:</strong> <strong>Observational Cohort Study</strong> (โดยเฉพาะแบบ <strong>Ambidirectional Cohort Study</strong> หรือ <strong>Prospective Cohort Study</strong> ที่ค้นสถานะการได้รับวัคซีนย้อนหลัง 1 ปีจากเวชระเบียน แล้วติดตามวัดผลลัพธ์ไปข้างหน้าอีก 2 ปี) — <em>ระวัง: ไม่ใช่ Experimental study เพราะผู้วิจัยไม่ได้เป็นผู้กำหนดหรือสุ่มให้วัคซีน แต่เป็นการค้นข้อมูลการฉีดวัคซีนตามเวชปฏิบัติปกติ!</em></li>
+              <li><strong>1.2 เห็นด้วยกับข้อสรุปหรือไม่?:</strong> <strong>ไม่เห็นด้วยอย่างยิ่ง</strong> เพราะผลลัพธ์ที่ดูเหมือนกลุ่มฉีดวัคซีนป่วยและตายมากกว่า เกิดจากข้อบกพร่องร้ายแรงด้านความตรงภายใน (Internal validity) 3 ประการ:
+                <ol>
+                  <li><strong>ตัวแปรกวนจากข้อบ่งชี้ทางการแพทย์ (Confounding by Indication / Selection Bias):</strong> ในเวชปฏิบัติจริง แพทย์มักแนะนำให้ฉีดวัคซีนไข้หวัดใหญ่แก่ผู้สูงอายุที่มี <strong>อายุมาก สุขภาพเปราะบาง หรือมีโรคประจำตัวเรื้อรังรุนแรง (เช่น โรคหัวใจ โรคปอด เบาหวาน ไตวาย)</strong> มากกว่าผู้สูงอายุที่แข็งแรงดี ดังนั้น กลุ่มที่ได้รับวัคซีนจึงมี <strong>ความเสี่ยงพื้นฐาน (Baseline risk)</strong> ต่อการนอนโรงพยาบาลและการเสียชีวิตสูงกว่ากลุ่มที่ไม่ได้ฉีดวัคซีนตั้งแต่แรก!</li>
+                  <li><strong>การวัดผลลัพธ์ไม่ตรงกับคำถามวิจัย (Outcome Mismatch / Lack of Specificity of Outcome):</strong> วัตถุประสงค์ต้องการศึกษาการป่วยและตาย <em>"ที่เกิดจากไข้หวัดใหญ่"</em> แต่ผู้วิจัยกลับไปวัดการเข้าโรงพยาบาลและ <strong>"การตายจากทุกสาเหตุ (All-cause hospitalization &amp; mortality)"</strong> เช่น ตายจากมะเร็ง โรคหัวใจ หรืออุบัติเหตุ ซึ่งวัคซีนไข้หวัดใหญ่ไม่สามารถป้องกันได้</li>
+                  <li><strong>อคติจากข้อมูลเวชระเบียน (Information / Misclassification Bias):</strong> ผู้สูงอายุที่มารับวัคซีนที่โรงพยาบาลนี้มักเป็นผู้ป่วยประจำของโรงพยาบาล เมื่อป่วยจึงกลับมานอนโรงพยาบาลเดิมทำให้มีบันทึกครบถ้วน ในขณะที่กลุ่มไม่ฉีดวัคซีนอาจไปรักษาหรือเสียชีวิตที่อื่นโดยไม่มีบันทึกในเวชระเบียนของโรงพยาบาลนี้</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ข้อ 2 (พร้อมตาราง + สอนคำนวณ OR, PR) -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 2 • ภาวะอ้วนกับโรคข้อเข่าเสื่อม (Cross-Sectional Study &amp; Lack of Temporality)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              2. ผู้วิจัยต้องการศึกษาความสัมพันธ์เชิงสาเหตุระหว่างภาวะอ้วนกับโรคข้อเข่าเสื่อม โดยเก็บข้อมูลจากเวชระเบียนผู้ป่วยนอกที่แผนกศัลยกรรมกระดูกโรงพยาบาล A ในช่วง 1–30 มิถุนายน 2568 จากจำนวนผู้ป่วย 500 ราย พบว่ามีผู้ป่วยโรคข้อเข่าเสื่อม 100 ราย และไม่มีโรคข้อเข่าเสื่อม 400 ราย ในผู้ป่วยที่มีโรคข้อเข่าเสื่อม พบว่ามีภาวะอ้วน 80 ราย และไม่อ้วน 20 ราย ในขณะที่ผู้ป่วยที่ไม่มีโรคข้อเข่าเสื่อม มีภาวะอ้วน 200 ราย และไม่อ้วน 200 ราย ตามลำดับ
+              <div class="table-wrapper" style="margin:10px 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>ภาวะอ้วน</th>
+                      <th>โรคข้อเข่าเสื่อม: เป็น ($D^+$)</th>
+                      <th>โรคข้อเข่าเสื่อม: ไม่เป็น ($D^-$)</th>
+                      <th>รวม</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>มี ($E^+$)</strong></td>
+                      <td>$80$ ($a$)</td>
+                      <td>$200$ ($b$)</td>
+                      <td>$280$ ($a+b$)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ไม่มี ($E^-$)</strong></td>
+                      <td>$20$ ($c$)</td>
+                      <td>$200$ ($d$)</td>
+                      <td>$220$ ($c+d$)</td>
+                    </tr>
+                    <tr>
+                      <td><strong>รวม</strong></td>
+                      <td>$100$ ($a+c$)</td>
+                      <td>$400$ ($b+d$)</td>
+                      <td>$500$ ($N$)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              จากการวิเคราะห์ทางสถิติ $\text{OR} = 4$ ($95\%\text{ CI} = 1.6 - 5.4$), $p\text{-value} = 0.024$<br>
+              ผู้วิจัยสรุปว่า <strong>"ภาวะอ้วนมีความสัมพันธ์เชิงสาเหตุกับโรคข้อเข่าเสื่อม"</strong> คำตอบข้อใดถูกต้อง?<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>A.</strong> ข้อสรุปถูกต้อง เนื่องจากค่า OR มากกว่า 1 และ ค่า 95% CI ของ OR ไม่คร่อม 1<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>B.</strong> ข้อสรุปถูกต้อง เนื่องจากค่า p value &lt; 0.05<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>C.</strong> ข้อสรุปไม่ถูกต้อง เนื่องจากมี Selection bias ในการเลือกผู้ป่วยและผู้ไม่ป่วย<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>D.</strong> ข้อสรุปไม่ถูกต้อง เนื่องจากขาด Temporal relationship ระหว่างภาวะอ้วนและโรคข้อเข่าเสื่อม<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>E.</strong> ข้อสรุปไม่ถูกต้อง เนื่องจากไม่ได้ควบคุม Confounder
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียดและวิธีคำนวณ:</strong></p>
+            <ul>
+              <li><strong>วิธีคำนวณค่า OR และ PR จากตาราง:</strong>
+                <ul>
+                  <li><strong>Prevalence Odds Ratio ($\text{OR}$)</strong> $= \frac{a \times d}{b \times c} = \frac{80 \times 200}{200 \times 20} = \frac{16,000}{4,000} = \mathbf{4.00}$</li>
+                  <li><strong>Prevalence Ratio ($\text{PR}$)</strong> $= \frac{a/(a+b)}{c/(c+d)} = \frac{80/280}{20/220} = \frac{28.57\%}{9.09\%} = \mathbf{3.14}$</li>
+                </ul>
+              </li>
+              <li><strong>การวิเคราะห์คำตอบ (จุดเน้นของ อ.นรินทร์):</strong>
+                <ul>
+                  <li>ข้อสรุปของผู้วิจัยที่อ้างว่า <em>"มีความสัมพันธ์เชิงสาเหตุ (Causal relationship)"</em> นั้น <strong>ไม่ถูกต้อง</strong> (ตัดข้อ A และ B ทิ้งทันที เพราะ $p &lt; 0.05$ และ $95\%\text{ CI}$ ไม่คร่อม 1 บอกเพียงว่ามี Statistical association หรือไม่เกิดจาก Chance แต่ยังไม่ได้พิสูจน์ Causation)</li>
+                  <li>การศึกษานี้เป็นการสำรวจเวชระเบียนในช่วงเวลาสั้นๆ 1 เดือน (1–30 มิ.ย. 2568) ซึ่งเป็นการศึกษาแบบ <strong>Cross-sectional study</strong> ที่วัดภาวะอ้วนและโรคข้อเข่าเสื่อมพร้อมกัน ณ จุดเวลาเดียว จึงมีข้อจำกัดทั้ง <strong>ข้อ D (ขาด Temporal relationship ซึ่งเป็น Necessary criterion ข้อเดียวของ Bradford Hill</strong> — ไม่รู้ว่าอ้วนก่อนแล้วเข่าเสื่อม หรือปวดเข่าเสื่อมก่อนแล้วเดินไม่ได้จึงอ้วนตามมา [Reverse causality]), <strong>ข้อ E (ไม่ได้ควบคุม Confounder</strong> เช่น อายุ เพศ อาชีพ), และ <strong>ข้อ C (Selection bias</strong> จากการเก็บเฉพาะผู้ป่วยแผนกศัลยกรรมกระดูก รพ. A)</li>
+                  <li><strong>หากข้อสอบให้เลือกข้อที่สำคัญที่สุดเพียงข้อเดียวสำหรับจุดอ่อนของ Cross-sectional study ในการสรุป Causation:</strong> ให้ตอบ <strong>ข้อ D (ขาด Temporal relationship)</strong> (และหากอภิปรายในชั้นเรียนตามลำดับ Step 1 Internal Validity ก่อน Step 2 Bradford Hill ต้องกล่าวถึงทั้ง C, E และ D ครบทั้ง 3 ประเด็น!)</li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ข้อ 3 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 3 • สารปรุงแต่งอาหารกับภาวะ Autism ในเมือง Arrow town (Case-Control Critique)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              3. ที่เมือง Arrow town ในสหรัฐอเมริกา สื่อมวลชนมีการออกข่าวว่าการที่เด็กเล็กกินสารปรุงแต่งอาหาร มีความเกี่ยวข้องกับการเกิดภาวะ Autism เพื่อพิสูจน์เรื่องดังกล่าว นายแพทย์ Davinci ได้ทำการศึกษา โดยการสัมภาษณ์พ่อแม่ของเด็กที่เป็น Autism จำนวน 100 คน โดยค้นรายชื่อเด็กที่เป็น Autism จากเวชระเบียนของแผนกจิตเวช ของโรงพยาบาลประจำเมือง ขณะเดียวกัน ก็สัมภาษณ์พ่อแม่ของเด็กที่มาตรวจที่แผนกจิตเวชเด็กในโรงพยาบาลเดียวกันด้วยโรคอื่นจำนวน 100 คน พบว่าเด็กที่เป็น Autism พ่อแม่ให้ประวัติว่าเด็กกินสารปรุงแต่งอาหาร มากกว่า เด็กที่เป็นโรคอื่นอย่างมีนัยสำคัญทางสถิติ ($p &lt; 0.01$) นายแพทย์ Davinci ยังได้คำนวณค่า Relative Risk (RR) พบว่า RR ของการเกิด Autism ในเด็กที่กินสารปรุงแต่งมีค่าเท่ากับ 4 เท่าของเด็กที่ไม่กิน<br>
+              <strong>3.1</strong> การศึกษานี้เป็นการศึกษาชนิดใด?<br>
+              <strong>3.2</strong> ท่านเห็นด้วยกับข้อสรุปดังกล่าวหรือไม่? เหตุผล?
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>3.1 ชนิดของการศึกษา:</strong> <strong>Case-Control Study</strong> (แบบ Hospital-based Unmatched Case-Control Study) เพราะเริ่มต้นจากการคัดเลือกกลุ่มผู้ป่วยที่เป็นโรคแล้ว (Cases = เด็กที่เป็น Autism 100 คน) และกลุ่มเปรียบเทียบที่ไม่เป็นโรคนั้น (Controls = เด็กที่มาตรวจแผนกจิตเวชด้วยโรคอื่น 100 คน) แล้วซักประวัติย้อนหลังหาการสัมผัสปัจจัยเสี่ยง (การกินสารปรุงแต่งอาหาร)</li>
+              <li><strong>3.2 เห็นด้วยกับข้อสรุปหรือไม่?:</strong> <strong>ไม่เห็นด้วย</strong> เนื่องจากมีความผิดพลาดทางสถิติและอคติทางระบาดวิทยา 4 ประการสำคัญ:
+                <ol>
+                  <li><strong>คำนวณค่าสถิติผิดประเภท (Cannot calculate RR directly in a Case-Control study):</strong> ในการศึกษาแบบ Case-Control ผู้วิจัยเป็นผู้กำหนดจำนวน Case (100 คน) และ Control (100 คน) เอง จึงไม่สามารถคำนวณอุบัติการณ์ (Incidence) และ <strong>ไม่สามารถคำนวณค่า Relative Risk ($\text{RR}$) โดยตรงได้!</strong> ต้องคำนวณและรายงานเป็นค่า <strong>Odds Ratio ($\text{OR}$)</strong> เท่านั้น</li>
+                  <li><strong>อคติจากการจำได้ไม่เท่ากัน (Differential Recall Bias / Rumor Bias):</strong> ก่อนทำการศึกษา <em>"สื่อมวลชนได้ออกข่าวว่าสารปรุงแต่งอาหารเกี่ยวข้องกับ Autism"</em> พ่อแม่ของเด็กที่เป็น Autism ย่อมครุ่นคิดและพยายามนึกทบทวนว่าลูกเคยกินสารปรุงแต่งอาหารมากกว่าพ่อแม่ของเด็กกลุ่มควบคุม ทำให้เกิดการรายงานเกินจริงในกลุ่ม Case (Over-reporting in cases $\to$ ดันค่า OR ให้สูงเกินจริง)</li>
+                  <li><strong>อคติจากการเลือกกลุ่มควบคุมในแผนกจิตเวชเด็ก (Selection Bias / Hospital Control Bias):</strong> การเลือกเด็กที่ป่วยด้วยโรคทางจิตเวชอื่นเป็นกลุ่มควบคุม อาจไม่ใช่ตัวแทนของเด็กปกติในประชากรทั่วไป (เด็กที่มีปัญหาจิตเวชอื่นอาจมีพฤติกรรมการกินอาหารที่ผิดปกติหรือถูกจำกัดอาหารบางชนิดอยู่แล้ว)</li>
+                  <li><strong>ไม่ได้ควบคุมตัวแปรกวน (Uncontrolled Confounding):</strong> เช่น อายุของเด็ก เพศ พันธุกรรม เศรษฐฐานะของครอบครัว (SES) อายุของบิดามารดา และการเลี้ยงดู</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ข้อ 4 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-indigo">ข้อที่ 4 • การเลือก Study Design สำหรับโรคที่พบน้อยมาก (Multiple Myeloma)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              4. You are asked by a physician for advice to conduct an epidemiological study to investigate risk factors for multiple myeloma, a type of cancer, which is extremely rare. He is principally interested in investigating the effect of cigarette smoking on the onset of myeloma. Which of the following study designs would be most appropriate, given only this information?<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>A.</strong> Clinical trial &nbsp;&nbsp;&nbsp; <strong>B.</strong> Case series &nbsp;&nbsp;&nbsp; <strong>C.</strong> Cohort study &nbsp;&nbsp;&nbsp; <strong>D.</strong> Case-control study &nbsp;&nbsp;&nbsp; <strong>E.</strong> Cross-sectional study
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>ตอบข้อ D. Case-control study</strong></li>
+              <li><strong>เหตุผล:</strong>
+                <ol>
+                  <li>โรค Multiple myeloma เป็นมะเร็งที่ <strong>พบได้น้อยมาก (Extremely rare disease)</strong> และมีระยะแฝง (Latent period) ยาวนาน หากใช้ Cohort study หรือ Cross-sectional study จะต้องใช้กลุ่มตัวอย่างหลายแสนคนและติดตามนานหลายสิบปีจึงจะได้จำนวนผู้ป่วยเพียงพอ</li>
+                  <li><strong>Case-control study</strong> เริ่มต้นจากการรวบรวมผู้ป่วยที่ได้รับการวินิจฉัยว่าเป็น Multiple myeloma แล้วจากทะเบียนมะเร็งหรือโรงพยาบาล เปรียบเทียบกับกลุ่มควบคุม จึงประหยัดเวลา งบประมาณ และขนาดตัวอย่างที่สุดสำหรับโรคหายาก</li>
+                  <li>ไม่สามารถทำ Clinical trial (ข้อ A) ได้เพราะการสูบบุหรี่เป็นปัจจัยอันตราย (ผิดจริยธรรม) และ Case series (ข้อ B) ไม่มีกลุ่มเปรียบเทียบจึงทดสอบสมมติฐานปัจจัยเสี่ยงไม่ได้</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <!-- ข้อ 5 (พร้อมตารางเต็มจากรูปใน PDF!) -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-rose">ข้อที่ 5 • การรักษากระดูกสะโพกหัก (Hip Fractures: Surgical vs. Conservative Management)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid var(--accent); padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับพร้อมตารางและตัวเลือก (Verbatim):</strong><br>
+              5. An orthopaedic surgeon was interested in the best way to manage patients with hip fractures. He read a paper that presented the following data from a series of 204 patients:
+              <div class="table-wrapper" style="margin:10px 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Number of:</th>
+                      <th>Surgical treatment</th>
+                      <th>Conservative management</th>
+                      <th>Total</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Patients</strong></td>
+                      <td>$139$</td>
+                      <td>$65$</td>
+                      <td>$204$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Survivors</strong></td>
+                      <td>$103$</td>
+                      <td>$34$</td>
+                      <td>$137$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Deaths</strong></td>
+                      <td>$36$</td>
+                      <td>$31$</td>
+                      <td>$67$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Percent mortality</strong></td>
+                      <td><strong>$26.5\%$</strong> (หรือ $36/139 = 25.9\%$)</td>
+                      <td><strong>$47.7\%$</strong> ($31/65 = 47.7\%$)</td>
+                      <td><strong>$32.9\%$</strong> ($67/204 = 32.8\%$)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              A statistical test comparing the mortality rates in the two groups gave $p &lt; 0.01$. Which of the following statements is/are true and why? Select all that apply.<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>A.</strong> The mortality rate was significantly lower in the group treated with surgery<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>B.</strong> The much larger number of patients in the group treated with surgery distorts the results<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>C.</strong> We cannot draw any conclusions from these data because it was not a randomised trial<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>D.</strong> We cannot draw any conclusions from these data because there was no control group<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>E.</strong> Patients managed conservatively may be older and sicker than those selected for surgery
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียดทีละตัวเลือก (ข้อที่ถูกต้องคือ ข้อ A และ ข้อ E):</strong></p>
+            <ul>
+              <li><span class="badge badge-emerald">A. TRUE (ถูกต้อง)</span> <strong>"The mortality rate was significantly lower in the group treated with surgery":</strong> ในแง่ความสัมพันธ์ทางสถิติ (Statistical association) อัตราตายในกลุ่มที่ได้รับการผ่าตัด ($26.5\%$) ต่ำกว่ากลุ่มที่รักษาแบบประคับประคอง ($47.7\%$) อย่างมีนัยสำคัญทางสถิติที่ระดับ $p &lt; 0.01$ (โดยมี $\text{RR} = \frac{26.5\%}{47.7\%} = 0.56$) แต่ทั้งนี้การมีนัยสำคัญทางสถิติไม่ได้แปลว่าการผ่าตัดเป็นสาเหตุเดียวที่ทำให้อัตราตายลดลง (ต้องดูข้อ E ประกอบ)</li>
+              <li><span class="badge badge-rose">B. FALSE (ผิด)</span> <strong>"The much larger number of patients in the group treated with surgery distorts the results":</strong> จำนวนกลุ่มตัวอย่างที่ไม่เท่ากันระหว่างสองกลุ่ม ($139$ ราย vs $65$ ราย) <strong>ไม่ได้ทำให้ผลการเปรียบเทียบสัดส่วนหรือการทดสอบทางสถิติบิดเบือน</strong> เพราะการคำนวณอัตราตายคิดเป็นร้อยละต่อจำนวนคนในแต่ละกลุ่ม และการทดสอบทางสถิติ (เช่น Chi-square test) คำนึงถึงขนาดตัวอย่างของแต่ละกลุ่มอยู่แล้ว</li>
+              <li><span class="badge badge-rose">C. FALSE (ผิด)</span> <strong>"We cannot draw any conclusions from these data because it was not a randomised trial":</strong> แม้ไม่ใช่ RCT แต่การศึกษาเชิงสังเกต (Observational study) ก็ยังให้ข้อมูลที่มีประโยชน์และสรุปความสัมพันธ์เบื้องต้นได้ เพียงแต่ต้องระมัดระวังเรื่อง Confounding และ Selection bias ก่อนสรุปความเป็นสาเหตุ (ไม่ใช่ว่าจะสรุปอะไรไม่ได้เลย)</li>
+              <li><span class="badge badge-rose">D. FALSE (ผิด)</span> <strong>"We cannot draw any conclusions from these data because there was no control group":</strong> การศึกษานี้<strong>มีกลุ่มเปรียบเทียบ (Control / Comparison group) ชัดเจน</strong> คือเปรียบเทียบระหว่างกลุ่ม Surgical treatment ($139$ ราย) กับกลุ่ม Conservative management ($65$ ราย)</li>
+              <li><span class="badge badge-emerald">E. TRUE (ถูกต้อง — สำคัญที่สุด!)</span> <strong>"Patients managed conservatively may be older and sicker than those selected for surgery":</strong> นี่คือปรากฏการณ์ <strong>Confounding by Indication (หรือ Selection Bias / Channeling Bias)</strong> ในเวชปฏิบัติจริง ผู้ป่วยกระดูกสะโพกหักที่<strong>อายุมาก สุขภาพทรุดโทรม หรือมีโรคร่วมรุนแรงจนไม่สามารถทนการดมยาสลบและการผ่าตัดได้</strong> มักถูกคัดเลือกให้รักษาแบบประคับประคอง (Conservative management) ส่งผลให้กลุ่ม Conservative มีความเสี่ยงต่อการเสียชีวิตสูงกว่ากลุ่มผ่าตัดตั้งแต่เริ่มต้น!</li>
+            </ul>
           </div>
         </div>
 
-        <!-- Set 3: EPI LAB Screening Test (5 Problems) -->
-        <div class="topic-card">
+        <!-- ============================================================ -->
+        <!-- WORKSHEET 3: EPI LAB SCREENING TEST (5 ข้อครบ + ตารางต้นฉบับ) -->
+        <!-- ============================================================ -->
+        <div class="topic-card" id="ws-epilab">
           <div class="topic-card-header">
             <div class="topic-card-title">
-              <span class="badge badge-amber">WORKSHEET 3</span>
-              <span>เฉลยละเอียด EPI LAB: Screening &amp; Diagnostic Tests (รศ.นพ.อัครินทร์ • ครบทั้ง 5 ข้อ)</span>
+              <span class="badge badge-amber">WORKSHEET 3 (ครบ 5 ข้อ)</span>
+              <span>โจทย์เต็มและเฉลยละเอียด: EPI LAB Screening and Diagnostic Test (รศ.นพ.อัครินทร์ นิมมานนิตย์)</span>
             </div>
-            <span class="badge badge-rose">ไฟล์ EPI LAB (screening test).pdf — แนวตรงข้อสอบจริง!</span>
+            <span class="badge badge-rose">ไฟล์ EPI LAB Screening and Diagnostic Test.pdf — แนวข้อสอบจริง!</span>
           </div>
 
-          <div class="table-wrapper">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:12%;">ข้อที่</th>
-                  <th style="width:38%;">โจทย์จาก EPI LAB (Screening Test)</th>
-                  <th style="width:50%;">ตาราง $2 \times 2$ และวิธีทำละเอียด (Step-by-Step)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>EPI LAB ข้อ 1</strong><br><small>(ตรวจคลำเต้านมคัดกรองมะเร็งเต้านม)</small></td>
-                  <td>
-                    ประเมินการตรวจคลำเต้านม (Physical breast exam) ในสตรีที่เป็นมะเร็งเต้านม (พิสูจน์ด้วยชิ้นเนื้อ) $2,500$ ราย และสตรีที่ไม่เป็นมะเร็งเต้านม $5,000$ ราย พบว่าการคลำให้ผลบวกในกลุ่มที่เป็นมะเร็ง $1,800$ ราย และให้ผลบวกในกลุ่มที่ไม่เป็นมะเร็ง $800$ ราย<br>
-                    <strong>1.1</strong> จงหา Sensitivity และ Specificity<br>
-                    <strong>1.2</strong> นำการตรวจนี้ไปคัดกรองในประชากร A และ B พบว่า <em>"สัดส่วนของผู้ที่ไม่เป็นมะเร็งในกลุ่มที่ตรวจคัดกรองได้ผลบวก"</em> ในประชากร A ต่ำกว่าประชากร B เพราะเหตุใด?
-                  </td>
-                  <td>
-                    <strong>สร้างตาราง $2 \times 2$:</strong><br>
-                    • กลุ่มเป็นมะเร็งจริง ($D^+ = 2,500$): $TP = 1,800 \implies FN = 2,500 - 1,800 = 700$<br>
-                    • กลุ่มไม่เป็นมะเร็งจริง ($D^- = 5,000$): $FP = 800 \implies TN = 5,000 - 800 = 4,200$<br>
-                    <strong>1.1 คำนวณ Sensitivity &amp; Specificity:</strong><br>
-                    • $\text{Sensitivity} = \frac{TP}{D^+} = \frac{1,800}{2,500} \times 100 = \mathbf{72.0\%}$<br>
-                    • $\text{Specificity} = \frac{TN}{D^-} = \frac{4,200}{5,000} \times 100 = \mathbf{84.0\%}$<br>
-                    <strong>1.2 วิเคราะห์ประชากร A เทียบกับ B (จุดหลอกสำคัญ!):</strong><br>
-                    • "สัดส่วนของผู้ที่ไม่เป็นมะเร็งในกลุ่มที่ตรวจได้ผลบวก" คือ $P(D^- \mid T^+) = \frac{FP}{TP + FP} = \mathbf{1 - \text{PPV}}$<br>
-                    • การที่ประชากร A มีค่า $1 - \text{PPV}$ ต่ำกว่าประชากร B แปลว่า <strong>ประชากร A มีค่า $\text{PPV}$ สูงกว่าประชากร B</strong><br>
-                    • เนื่องจากเป็นชุดตรวจเดียวกัน (Sens และ Spec เท่ากัน) การที่ $\text{PPV}_A &gt; \text{PPV}_B$ จึงเป็นเพราะ <strong>ความชุก (Prevalence) ของมะเร็งเต้านมในประชากร A สูงกว่าประชากร B!</strong> (เช่น ประชากร A มีอายุเฉลี่ยสูงกว่าหรือเป็นกลุ่มเสี่ยงสูง)
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>EPI LAB ข้อ 2</strong><br><small>(ตรวจคัดกรอง HIV ด้วย ELISA)</small></td>
-                  <td>
-                    ชุดตรวจคัดกรอง HIV มีอัตราผลบวกจริง (True Positive Rate) $= 98\%$ และมีอัตราผลบวกลวง (False Positive Rate) $= 7\%$ ถ้านำไปตรวจในประชากรจำนวน $100,000$ คน ซึ่งมีความชุกของการติดเชื้อ HIV $= 1\%$<br>
-                    <strong>2.1</strong> จงคำนวณค่า PPV<br>
-                    <strong>2.2</strong> จะเพิ่มค่า PPV ของการคัดกรองได้อย่างไร?
-                  </td>
-                  <td>
-                    <strong>แปลงค่าจากโจทย์:</strong><br>
-                    • $\text{True Positive Rate (Sensitivity)} = \mathbf{98\%}$ ($\implies \text{FNR} = 2\%$)<br>
-                    • $\text{False Positive Rate (FPR)} = 7\% \implies \text{Specificity} = 100\% - 7\% = \mathbf{93\%}$<br>
-                    <strong>สร้างตารางในประชากร $N = 100,000$ คน ($\text{Prevalence} = 1\%$):</strong><br>
-                    • ติดเชื้อจริง ($D^+$) $= 1\% \times 100,000 = \mathbf{1,000\text{ คน}}$:
-                      <br>$\quad \to TP = 98\% \times 1,000 = \mathbf{980\text{ คน}}$, $FN = 20\text{ คน}$<br>
-                    • ไม่ติดเชื้อจริง ($D^-$) $= 99\% \times 100,000 = \mathbf{99,000\text{ คน}}$:
-                      <br>$\quad \to FP = 7\% \times 99,000 = \mathbf{6,930\text{ คน}}$, $TN = 92,070\text{ คน}$<br>
-                    <strong>2.1 คำนวณ PPV:</strong><br>
-                    • $\text{PPV} = \frac{TP}{TP + FP} = \frac{980}{980 + 6,930} = \frac{980}{7,910} = \mathbf{12.39\%}$ (สังเกตว่าแม้ Sens $98\%$, Spec $93\%$ แต่เมื่อความชุกต่ำเพียง $1\%$ คนที่ตรวจบวก $7,910$ คน จะเป็นผลบวกลวงถึง $6,930$ คน ทำให้ PPV เพียง $12.39\%$!)<br>
-                    <strong>2.2 วิธีเพิ่มค่า PPV:</strong> (1) นำชุดตรวจไปใช้ใน <strong>กลุ่มเสี่ยงสูง (High-risk population)</strong> ที่มี Prevalence สูงขึ้น หรือ (2) ใช้การตรวจแบบ <strong>Serial testing</strong> (นำผู้ที่ตรวจบวกไปตรวจยืนยันด้วยชุดตรวจที่สองที่มี Specificity สูง เช่น Western Blot) หรือ (3) ปรับจุดตัด (Cut-off) เพื่อเพิ่ม Specificity
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>EPI LAB ข้อ 3</strong><br><small>(เปรียบเทียบส้อมเสียง Tuning Fork vs. Audiogram)</small></td>
-                  <td>
-                    ศึกษาในผู้สูงอายุ $500$ คน พบภาวะบกพร่องทางการได้ยินจริง (จากมาตรวัดมาตรฐาน) $300$ คน และได้ยินปกติ $200$ คน:<br>
-                    • <strong>การตรวจด้วยส้อมเสียง (Tuning fork):</strong> ตรวจพบความผิดปกติในผู้ที่หูตึงจริง $240$ คน และให้ผลปกติในผู้ที่ได้ยินปกติ $160$ คน<br>
-                    • <strong>การตรวจด้วยเครื่อง Audiogram:</strong> ตรวจพบความผิดปกติในผู้ที่หูตึงจริง $270$ คน และให้ผลปกติในผู้ที่ได้ยินปกติ $140$ คน<br>
-                    จงคำนวณ Sens, Spec, PPV, NPV ของทั้งสองวิธี
-                  </td>
-                  <td>
-                    <strong>ฐานข้อมูล:</strong> $D^+ = 300\text{ คน}, D^- = 200\text{ คน}$ ($\text{Prevalence} = 60\%$)
-                    <br><strong>1) ส้อมเสียง (Tuning Fork):</strong>
-                    <br>• $TP = 240 \implies FN = 300 - 240 = 60$
-                    <br>• $TN = 160 \implies FP = 200 - 160 = 40$
-                    <br>• $\text{Sensitivity} = \frac{240}{300} = \mathbf{80.0\%}$, $\quad \text{Specificity} = \frac{160}{200} = \mathbf{80.0\%}$
-                    <br>• $\text{PPV} = \frac{240}{240 + 40} = \frac{240}{280} = \mathbf{85.71\%}$, $\quad \text{NPV} = \frac{160}{60 + 160} = \frac{160}{220} = \mathbf{72.73\%}$
-                    <br><strong>2) เครื่อง Audiogram:</strong>
-                    <br>• $TP = 270 \implies FN = 300 - 270 = 30$
-                    <br>• $TN = 140 \implies FP = 200 - 140 = 60$
-                    <br>• $\text{Sensitivity} = \frac{270}{300} = \mathbf{90.0\%}$, $\quad \text{Specificity} = \frac{140}{200} = \mathbf{70.0\%}$
-                    <br>• $\text{PPV} = \frac{270}{270 + 60} = \frac{270}{330} = \mathbf{81.82\%}$, $\quad \text{NPV} = \frac{140}{30 + 140} = \frac{140}{170} = \mathbf{82.35\%}$
-                    <br><small><em>สรุปเปรียบเทียบ:</em> Audiogram มี Sensitivity และ NPV สูงกว่า (เหมาะใช้คัดกรองเพื่อไม่ให้หลุดผู้ป่วย) ส่วน Tuning fork มี Specificity และ PPV สูงกว่า</small>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>EPI LAB ข้อ 4</strong><br><small>(ตรวจ Homans' sign ในผู้ป่วยสงสัย DVT — โจทย์ปราบเซียน!)</small></td>
-                  <td>
-                    ในผู้ป่วยหลังผ่าตัดที่สงสัยภาวะลิ่มเลือดอุดตันในหลอดเลือดดำส่วนลึก (DVT) มีความชุกของ DVT (ยืนยันด้วย Venogram) $= 60\%$ การตรวจร่างกายด้วย Homans' sign มี $\text{Sensitivity} = 80\%$ และ $\text{Specificity} = 90\%$<br>
-                    <strong>คำถาม:</strong> หากตรวจร่างกายผู้ป่วยรายหนึ่งพบว่า <strong>Homans' sign ให้ผลลบ (Negative)</strong> ผู้ป่วยรายนี้ยังมีโอกาสเป็นโรค DVT อยู่เท่าใด?
-                  </td>
-                  <td>
-                    <strong>ระวังคำถามหลอก!</strong> โจทย์ไม่ได้ถาม NPV ($P(D^- \mid T^-)$) แต่ถามว่า <strong>"เมื่อตรวจได้ผลลบ ยังมีโอกาสเป็นโรค DVT เท่าใด"</strong> ซึ่งคือ <strong>$P(D^+ \mid T^-) = 1 - \text{NPV} = \frac{FN}{FN + TN}$</strong>!<br>
-                    <strong>สมมติผู้ป่วยสงสัย DVT จำนวน $N = 1,000$ คน ($\text{Prevalence} = 60\%$):</strong><br>
-                    • เป็น DVT จริง ($D^+$) $= 600$ คน:
-                      <br>$\quad \to TP = 80\% \times 600 = 480$ คน
-                      <br>$\quad \to FN = 20\% \times 600 = \mathbf{120\text{ คน}}$<br>
-                    • ไม่เป็น DVT จริง ($D^-$) $= 400$ คน:
-                      <br>$\quad \to TN = 90\% \times 400 = \mathbf{360\text{ คน}}$
-                      <br>$\quad \to FP = 10\% \times 400 = 40$ คน<br>
-                    • ผู้ที่ตรวจ Homans' sign ได้ผลลบทั้งหมด ($T^-$) $= FN + TN = 120 + 360 = \mathbf{480\text{ คน}}$<br>
-                    • $\text{NPV} = P(D^- \mid T^-) = \frac{360}{480} = 75.0\%$<br>
-                    • <strong>โอกาสที่ผู้ป่วยซึ่งตรวจได้ผลลบจะเป็น DVT จริง $= P(D^+ \mid T^-) = \frac{FN}{FN + TN} = \frac{120}{480} = \mathbf{25.0\%}$!</strong><br>
-                    <small><em>บทเรียนทางคลินิก:</em> แม้ Homans' sign จะเป็นลบ แต่เนื่องจากผู้ป่วยมี Pre-test probability (Prevalence) สูงถึง $60\%$ จึงยังมีโอกาสเป็น DVT สูงถึง $25\%$ ไม่สามารถตัดโรค DVT ทิ้งด้วย Homans' sign เพียงอย่างเดียวได้</small>
-                  </td>
-                </tr>
-                <tr>
-                  <td><strong>EPI LAB ข้อ 5</strong><br><small>(การเลือกชุดตรวจ A vs. B)</small></td>
-                  <td>
-                    มีชุดตรวจ 2 ชนิดสำหรับโรคเดียวกัน:<br>
-                    • <strong>Test A:</strong> $\text{Sensitivity} = 95\%, \text{Specificity} = 75\%$<br>
-                    • <strong>Test B:</strong> $\text{Sensitivity} = 75\%, \text{Specificity} = 98\%$<br>
-                    ควรเลือกใช้ Test A และ Test B ในสถานการณ์ใด?
-                  </td>
-                  <td>
-                    • <strong>เลือกใช้ Test A (High Sensitivity $95\%$) สำหรับการตรวจคัดกรองด่านแรก (Initial Screening / Rule out - SnNout):</strong> ในโรคที่ร้ายแรงหากไม่ได้รับการรักษาแต่รักษาได้ผลดีหากพบระยะแรก (เช่น โรคพันธุกรรมเมตาบอลิกในทารกแรกเกิด, มะเร็งระยะต้น) หรือโรคติดต่อที่ห้ามปล่อยให้ผู้ติดเชื้อหลุดรอดไปแพร่เชื้อ (เช่น คัดกรองโลหิตบริจาค)<br>
-                    • <strong>เลือกใช้ Test B (High Specificity $98\%$) สำหรับการตรวจยืนยันการวินิจฉัย (Confirmatory Test / Rule in - SpPin):</strong> ในผู้ที่ตรวจคัดกรอง Test A ได้ผลบวกมาแล้ว หรือในโรคที่ผลบวกลวงก่อให้เกิดอันตรายร้ายแรง ความเครียด/ตราบาปทางสังคม หรือการรักษาต่อเนื่องมีผลข้างเคียงและค่าใช้จ่ายสูงมาก
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- EPI LAB ข้อ 1 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-amber">EPI LAB ข้อที่ 1 • การตรวจคลำก้อนที่เต้านมคัดกรองมะเร็งเต้านม</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #d97706; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              1. นายแพทย์ ก. ใช้การตรวจร่างกายโดยการคลำก้อนที่เต้านม ในการคัดกรองมะเร็งเต้านม ในผู้ป่วยหญิง 2,500 ราย ที่ผลการตรวจพยาธิสภาพของชิ้นเนื้อจากการผ่าตัด พบว่าเป็นมะเร็งเต้านมชนิด adenocarcinoma เปรียบเทียบกับผู้ป่วยหญิง 5,000 ราย ที่ไม่เป็นมะเร็งเต้านม โดยจับคู่ตามอายุและเชื้อชาติ พบว่า โดยการตรวจร่างกายสามารถคลำก้อนที่เต้านมได้ 1,800 ราย และ 800 ราย ในกลุ่มที่เป็นมะเร็งเต้านม และกลุ่มเปรียบเทียบตามลำดับ<br>
+              <strong>คำถาม:</strong><br>
+              <strong>a)</strong> Gold standard ในการวินิจฉัยมะเร็งเต้านมคืออะไร?<br>
+              <strong>b)</strong> จงคำนวณ Sensitivity, Specificity, Positive predictive value และ Negative predictive value ของการตรวจร่างกายในการคัดกรองมะเร็งเต้านม<br>
+              <strong>c)</strong> นายแพทย์ ข. นำวิธีการตรวจร่างกายดังกล่าวไปใช้คัดกรองมะเร็งเต้านมในประชากร 2 กลุ่ม พบว่า <strong>"สัดส่วนของผู้ที่ไม่ได้เป็นมะเร็งเต้านม ในผู้ที่การตรวจคัดกรองคลำพบก้อน"</strong> ในประชากร A ต่ำกว่าในประชากร B สาเหตุที่เป็นไปได้มากที่สุด ได้แก่ข้อใด?<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>A.</strong> Specificity ของการตรวจร่างกาย ในประชากร A สูงกว่าในประชากร B<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>B.</strong> Sensitivity ของการตรวจร่างกาย ในประชากร A สูงกว่าในประชากร B<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>C.</strong> Prevalence ของมะเร็งเต้านม ในประชากร A สูงกว่าในประชากร B<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>D.</strong> Prevalence ของมะเร็งเต้านม ในประชากร A ต่ำกว่าในประชากร B<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;<strong>E.</strong> Specificity ของการตรวจร่างกาย ในประชากร A ต่ำกว่าในประชากร B
+            </div>
+
+            <p style="margin:6px 0;"><strong>✅ เฉลยและวิธีคำนวณทีละขั้น:</strong></p>
+            <p><strong>a) Gold standard ในการวินิจฉัยมะเร็งเต้านม:</strong> คือ <strong>การตรวจทางพยาธิวิทยาของชิ้นเนื้อจากการผ่าตัด (Histopathological examination of tissue biopsy / surgical specimen)</strong></p>
+            <p><strong>b) ขั้นตอนการสร้างตาราง $2 \times 2$ และการคำนวณทั้ง 4 ค่า:</strong></p>
+            <ul>
+              <li>ผู้ที่เป็นมะเร็งเต้านมจริงทั้งหมด ($D^+ = TP + FN$) $= \mathbf{2,500\text{ ราย}}$:
+                <br>• คลำพบก้อน (ผลตรวจบวกจริง, $TP$) $= \mathbf{1,800\text{ ราย}}$
+                <br>• คลำไม่พบก้อน (ผลลบลวง, $FN$) $= 2,500 - 1,800 = \mathbf{700\text{ ราย}}$
+              </li>
+              <li>ผู้ที่ไม่เป็นมะเร็งเต้านมจริงทั้งหมด ($D^- = FP + TN$) $= \mathbf{5,000\text{ ราย}}$:
+                <br>• คลำพบก้อน (ผลบวกลวง, $FP$) $= \mathbf{800\text{ ราย}}$
+                <br>• คลำไม่พบก้อน (ผลลบจริง, $TN$) $= 5,000 - 800 = \mathbf{4,200\text{ ราย}}$
+              </li>
+            </ul>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ผลการตรวจคลำเต้านม (Screening Test)</th>
+                    <th>เป็นมะเร็งเต้านมจริง ($D^+$)<br><small>(Pathology +)</small></th>
+                    <th>ไม่เป็นมะเร็งเต้านมจริง ($D^-$)<br><small>(Pathology -)</small></th>
+                    <th>รวมตามแถว (Row Total)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>คลำพบก้อน ($T^+$)</strong></td>
+                    <td style="background:rgba(16,185,129,0.12);font-weight:800;">$TP = 1,800$</td>
+                    <td style="background:rgba(244,63,94,0.12);font-weight:800;">$FP = 800$</td>
+                    <td><strong>$TP + FP = 2,600$</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>คลำไม่พบก้อน ($T^-$)</strong></td>
+                    <td style="background:rgba(244,63,94,0.12);font-weight:800;">$FN = 700$</td>
+                    <td style="background:rgba(16,185,129,0.12);font-weight:800;">$TN = 4,200$</td>
+                    <td><strong>$FN + TN = 4,900$</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>รวมตามคอลัมน์ (Column Total)</strong></td>
+                    <td><strong>$D^+ = 2,500$</strong></td>
+                    <td><strong>$D^- = 5,000$</strong></td>
+                    <td><strong>$N = 7,500$</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="formula-box">
+              $$1)\ \textbf{Sensitivity (ความไว)} = \frac{TP}{TP + FN} = \frac{1,800}{2,500} = 0.72 \implies \mathbf{72.0\%}$$
+              $$2)\ \textbf{Specificity (ความจำเพาะ)} = \frac{TN}{FP + TN} = \frac{4,200}{5,000} = 0.84 \implies \mathbf{84.0\%}$$
+              $$3)\ \textbf{Positive Predictive Value (PPV)} = \frac{TP}{TP + FP} = \frac{1,800}{1,800 + 800} = \frac{1,800}{2,600} = 0.6923 \implies \mathbf{69.23\%}$$
+              $$4)\ \textbf{Negative Predictive Value (NPV)} = \frac{TN}{FN + TN} = \frac{4,200}{700 + 4,200} = \frac{4,200}{4,900} = 0.8571 \implies \mathbf{85.71\%}$$
+              <small><em>หมายเหตุสำคัญในห้องเรียน:</em> ค่า PPV ($69.23\%$) และ NPV ($85.71\%$) ที่คำนวณได้จากตารางนี้ เป็นค่าภายใต้สัดส่วนกลุ่มตัวอย่างที่ผู้วิจัยจับคู่ Case : Control = $1:2$ (เทียบเท่าความชุกสมมติ $2,500/7,500 = 33.3\%$) เท่านั้น หากนำไปใช้ในประชากรทั่วไปที่ความชุกมะเร็งเต้านมต่ำกว่านี้ ค่า PPV จะต่ำกว่านี้มาก!</small>
+            </div>
+
+            <p><strong>c) ตอบข้อ C. Prevalence ของมะเร็งเต้านม ในประชากร A สูงกว่าในประชากร B</strong></p>
+            <ul>
+              <li><strong>วิธีคิดทีละขั้น:</strong>
+                <br>1. แปลงคำพูดในโจทย์เป็นสมการ: <em>"สัดส่วนของผู้ที่ไม่ได้เป็นมะเร็งเต้านม ($D^-$) ในผู้ที่การตรวจคัดกรองคลำพบก้อน ($T^+$)"</em> คือ:
+                $$P(D^- \mid T^+) = \frac{FP}{TP + FP} = \mathbf{1 - \text{PPV}}$$
+                2. โจทย์บอกว่าค่า $(1 - \text{PPV})$ ในประชากร A <strong>ต่ำกว่า</strong> ในประชากร B:
+                $$(1 - \text{PPV}_A) &lt; (1 - \text{PPV}_B) \iff \mathbf{\text{PPV}_A &gt; \text{PPV}_B}$$
+                3. เนื่องจากใช้วิธีตรวจเดียวกัน (Sensitivity และ Specificity คงที่ ไม่เปลี่ยนตามประชากร จึงตัดข้อ A, B, E ทิ้ง) การที่ $\text{PPV}_A &gt; \text{PPV}_B$ จึงเกิดจากการที่ <strong>ความชุก (Prevalence) ของมะเร็งเต้านมในประชากร A สูงกว่าในประชากร B (ตรงกับข้อ C)</strong>
+              </li>
+            </ul>
+          </div>
+
+          <!-- EPI LAB ข้อ 2 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-amber">EPI LAB ข้อที่ 2 • การตรวจคัดกรองการติดเชื้อ HIV ด้วยวิธี ELISA ที่ความชุก 1%</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #d97706; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              2. การตรวจคัดกรองการติดเชื้อ HIV (HIV antibody test) ด้วยวิธี ELISA พบว่า มีค่าผลบวกจริง เมื่อนำไปตรวจในผู้ป่วยติดเชื้อ HIV เท่ากับร้อยละ 98 และมีค่าผลบวกปลอม เมื่อนำไปตรวจในผู้ป่วยที่ไม่ติดเชื้อ HIV เท่ากับร้อยละ 7 ถ้าใช้วิธีการตรวจดังกล่าว ในการตรวจคัดกรองการติดเชื้อ HIV ในชุมชนที่มีความชุกของการติดเชื้อ HIV เท่ากับร้อยละ 1<br>
+              <strong>คำถาม:</strong><br>
+              <strong>a)</strong> สัดส่วนของผู้ที่ติดเชื้อ HIV จริง จากการตรวจคัดกรองให้ผลบวกเท่ากับเท่าไร?<br>
+              <strong>b)</strong> ค่าสัดส่วนดังกล่าว เรียกว่าอะไร?<br>
+              <strong>c)</strong> ถ้าท่านจะเพิ่มค่าสัดส่วนดังกล่าว โดยใช้วิธีการตรวจเดิม ท่านจะมีวิธีการอย่างไร?
+            </div>
+
+            <p style="margin:6px 0;"><strong>✅ เฉลยและวิธีคำนวณทีละขั้น:</strong></p>
+            <ul>
+              <li><strong>ขั้นที่ 1: แปลงข้อมูลจากโจทย์ให้เป็น Sensitivity, Specificity และ Prevalence:</strong>
+                <br>• <em>"ค่าผลบวกจริงเมื่อนำไปตรวจในผู้ป่วยติดเชื้อ HIV = ร้อยละ 98"</em> $\implies \textbf{Sensitivity} = P(T^+ \mid D^+) = \mathbf{98\%} = 0.98$ (ดังนั้น $\text{FNR} = 2\% = 0.02$)
+                <br>• <em>"ค่าผลบวกปลอมเมื่อนำไปตรวจในผู้ที่ไม่ติดเชื้อ HIV = ร้อยละ 7"</em> $\implies \textbf{False Positive Rate (FPR)} = P(T^+ \mid D^-) = 1 - \text{Specificity} = \mathbf{7\%} = 0.07$
+                <br>$\implies \textbf{Specificity} = 100\% - 7\% = \mathbf{93\%} = 0.93$
+                <br>• <em>"ความชุกของการติดเชื้อ HIV ในชุมชน = ร้อยละ 1"</em> $\implies \textbf{Prevalence} = \mathbf{1\%} = 0.01$
+              </li>
+              <li><strong>ขั้นที่ 2: สร้างตาราง $2 \times 2$ โดยสมมติประชากรในชุมชน $N = 10,000$ คน (หรือ $100,000$ คน):</strong>
+                <br>• ผู้ที่ติดเชื้อ HIV จริง ($D^+$) $= 1\% \times 10,000 = \mathbf{100\text{ คน}}$:
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ ELISA ได้ผลบวกจริง ($TP$) $= 98\% \times 100 = \mathbf{98\text{ คน}}$
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ ELISA ได้ผลลบลวง ($FN$) $= 2\% \times 100 = \mathbf{2\text{ คน}}$
+                <br>• ผู้ที่ไม่ติดเชื้อ HIV จริง ($D^-$) $= 99\% \times 10,000 = \mathbf{9,900\text{ คน}}$:
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ ELISA ได้ผลบวกปลอม ($FP$) $= 7\% \times 9,900 = \mathbf{693\text{ คน}}$
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ ELISA ได้ผลลบจริง ($TN$) $= 93\% \times 9,900 = \mathbf{9,207\text{ คน}}$
+              </li>
+            </ul>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ผลการตรวจ ELISA</th>
+                    <th>ติดเชื้อ HIV จริง ($D^+$)<br><small>($1\%$ ของ $10,000 = 100$ คน)</small></th>
+                    <th>ไม่ติดเชื้อ HIV จริง ($D^-$)<br><small>($99\%$ ของ $10,000 = 9,900$ คน)</small></th>
+                    <th>รวมตามแถว (Row Total)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>ผลตรวจบวก ($T^+$)</strong></td>
+                    <td style="background:rgba(16,185,129,0.12);font-weight:800;">$TP = 98$</td>
+                    <td style="background:rgba(244,63,94,0.12);font-weight:800;">$FP = 693$</td>
+                    <td><strong>$TP + FP = 791$ คน</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>ผลตรวจลบ ($T^-$)</strong></td>
+                    <td style="background:rgba(244,63,94,0.12);font-weight:800;">$FN = 2$</td>
+                    <td style="background:rgba(16,185,129,0.12);font-weight:800;">$TN = 9,207$</td>
+                    <td><strong>$FN + TN = 9,209$ คน</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>รวมตามคอลัมน์</strong></td>
+                    <td><strong>$100$ คน</strong></td>
+                    <td><strong>$9,900$ คน</strong></td>
+                    <td><strong>$N = 10,000$ คน</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="formula-box">
+              <p style="margin:4px 0;"><strong>ตอบ a) คำนวณสัดส่วนของผู้ที่ติดเชื้อ HIV จริงในกลุ่มที่ตรวจคัดกรองได้ผลบวก:</strong></p>
+              $$\text{สัดส่วน} = \frac{TP}{TP + FP} = \frac{98}{98 + 693} = \frac{98}{791} = 0.12389 \implies \mathbf{12.39\% \text{ (หรือ } 0.124)}$$
+              <small>(หากแทนสูตร Bayes โดยตรง: $\frac{0.98 \times 0.01}{(0.98 \times 0.01) + (0.07 \times 0.99)} = \frac{0.0098}{0.0098 + 0.0693} = \frac{0.0098}{0.0791} = \mathbf{12.39\%}$ เท่ากันทุกประการ!)</small>
+            </div>
+            <ul>
+              <li><strong>ตอบ b) ค่าสัดส่วนดังกล่าวเรียกว่า:</strong> <strong>คุณค่าการทำนายผลบวก (Positive Predictive Value: $\text{PPV}$)</strong></li>
+              <li><strong>ตอบ c) ถ้าจะเพิ่มค่า PPV โดยยังใช้วิธีการตรวจ ELISA เดิม (ซึ่งมี Sens 98% และ Spec 93% คงที่) ทำได้โดย:</strong>
+                <ol>
+                  <li><strong>เปลี่ยนกลุ่มเป้าหมายไปคัดกรองในกลุ่มประชากรที่มีความชุกของการติดเชื้อ HIV สูงขึ้น (High-risk / High-prevalence population / เพิ่ม Pre-test probability):</strong> เช่น คัดกรองในคลินิกโรคติดต่อทางเพศสัมพันธ์ (STD clinic), ผู้ที่ใช้เข็มฉีดยาร่วมกัน, หรือผู้ที่มีประวัติเสี่ยงแทนการปูพรมตรวจในชุมชนทั่วไป</li>
+                  <li><strong>ใช้การตรวจซ้ำตามลำดับ (Serial / Sequential testing):</strong> นำเฉพาะผู้ที่ตรวจ ELISA ได้ผลบวก มาตรวจซ้ำอีกครั้งหรือตรวจยืนยันต่อ</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+
+          <!-- EPI LAB ข้อ 3 (พร้อมตารางที่ 3.1 และ 3.2 ต้นฉบับที่วางกลับแนว!) -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-amber">EPI LAB ข้อที่ 3 • การตรวจการได้ยินด้วยส้อมเสียง (Tuning Fork) vs. Audiometric Test (ระวังตารางต้นฉบับวางกลับแนว!)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #d97706; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับพร้อมตารางที่ 3.1 และ 3.2 (Verbatim):</strong><br>
+              3. การตรวจการได้ยิน โดยการใช้ส้อมเสียงและโดยการใช้ Audiometric test นำไปใช้ในการตรวจคนงานในโรงงานแห่งหนึ่ง จำนวน 500 คน ที่สงสัยจะมีปัญหาการได้ยิน (โรคประสาทหูเสื่อม) โดยพบว่าเป็นโรคประสาทหูเสื่อมจริง 300 คน ผลการตรวจดังตารางที่ 3.1 และ 3.2
+              <div class="grid-2" style="margin:10px 0;">
+                <div class="table-wrapper" style="margin:0;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th colspan="3" style="text-align:center;">ตารางที่ 3.1 การตรวจการได้ยิน โดยการใช้ส้อมเสียง (ต้นฉบับ)</th>
+                      </tr>
+                      <tr>
+                        <th>โรคประสาทหูเสื่อม</th>
+                        <th>ผลการตรวจ: ปกติ ($T^-$)</th>
+                        <th>ผลการตรวจ: ผิดปกติ ($T^+$)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>เป็น ($D^+$)</strong></td>
+                        <td>$60$ ($FN$)</td>
+                        <td>$240$ ($TP$)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>ไม่เป็น ($D^-$)</strong></td>
+                        <td>$160$ ($TN$)</td>
+                        <td>$40$ ($FP$)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="table-wrapper" style="margin:0;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th colspan="3" style="text-align:center;">ตารางที่ 3.2 ผลการตรวจการได้ยิน โดยการใช้ Audiometric test (ต้นฉบับ)</th>
+                      </tr>
+                      <tr>
+                        <th>โรคประสาทหูเสื่อม</th>
+                        <th>ผลการตรวจ: ปกติ ($T^-$)</th>
+                        <th>ผลการตรวจ: ผิดปกติ ($T^+$)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>เป็น ($D^+$)</strong></td>
+                        <td>$30$ ($FN$)</td>
+                        <td>$270$ ($TP$)</td>
+                      </tr>
+                      <tr>
+                        <td><strong>ไม่เป็น ($D^-$)</strong></td>
+                        <td>$140$ ($TN$)</td>
+                        <td>$60$ ($FP$)</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <strong>คำถาม:</strong> จงคำนวณค่า Sensitivity, Specificity, Positive และ Negative predictive value ของทั้ง 2 วิธี
+            </div>
+
+            <div class="callout callout-exam" style="margin:10px 0;">
+              <div class="callout-title"><i class="fa-solid fa-triangle-exclamation"></i> จุดหลอกสำคัญในตารางที่ 3.1 และ 3.2 ของโจทย์ข้อนี้!</div>
+              <p style="margin:0;">สังเกตว่าตารางต้นฉบับของโจทย์ข้อ 3 วาง <strong>"โรคประสาทหูเสื่อม (เป็น/ไม่เป็น)" ไว้ที่แถวแนวนอน</strong> และวาง <strong>"ผลการตรวจ: ปกติ ($T^-$) / ผิดปกติ ($T^+$)" ไว้ที่คอลัมน์แนวตั้ง</strong> (โดยเอา "ปกติ" ไว้ซ้าย และ "ผิดปกติ" ไว้ขวาด้วย!)<br>
+              $\implies$ ดังนั้นก่อนคำนวณ ต้องระบุ $TP, FN, TN, FP$ จากความหมายให้แม่นยำ:<br>
+              • <strong>$TP$ (เป็นโรคจริง และ ตรวจพบว่าผิดปกติ)</strong> = ช่องบนขวา ($240$ และ $270$)<br>
+              • <strong>$FN$ (เป็นโรคจริง แต่ ตรวจว่าปกติ)</strong> = ช่องบนซ้าย ($60$ และ $30$)<br>
+              • <strong>$TN$ (ไม่เป็นโรค และ ตรวจว่าปกติ)</strong> = ช่องล่างซ้าย ($160$ และ $140$)<br>
+              • <strong>$FP$ (ไม่เป็นโรค แต่ ตรวจว่าผิดปกติ)</strong> = ช่องล่างขวา ($40$ และ $60$)</p>
+            </div>
+
+            <div class="grid-2">
+              <div class="formula-box">
+                <div class="formula-title">1) วิธีคำนวณสำหรับ การใช้ส้อมเสียง (Tuning Fork — ตารางที่ 3.1)</div>
+                <p style="margin:4px 0;">
+                  • คนเป็นโรคทั้งหมด ($D^+ = TP + FN$) $= 240 + 60 = 300$ คน<br>
+                  • คนไม่เป็นโรคทั้งหมด ($D^- = TN + FP$) $= 160 + 40 = 200$ คน<br>
+                  • คนที่ตรวจว่าผิดปกติทั้งหมด ($T^+ = TP + FP$) $= 240 + 40 = 280$ คน<br>
+                  • คนที่ตรวจว่าปกติทั้งหมด ($T^- = FN + TN$) $= 60 + 160 = 220$ คน
+                </p>
+                $$\textbf{Sensitivity} = \frac{TP}{TP + FN} = \frac{240}{300} = 0.80 \implies \mathbf{80.00\%}$$
+                $$\textbf{Specificity} = \frac{TN}{TN + FP} = \frac{160}{200} = 0.80 \implies \mathbf{80.00\%}$$
+                $$\textbf{PPV} = \frac{TP}{TP + FP} = \frac{240}{240 + 40} = \frac{240}{280} = 0.8571 \implies \mathbf{85.71\%}$$
+                $$\textbf{NPV} = \frac{TN}{FN + TN} = \frac{160}{60 + 160} = \frac{160}{220} = 0.7273 \implies \mathbf{72.73\%}$$
+              </div>
+
+              <div class="formula-box">
+                <div class="formula-title">2) วิธีคำนวณสำหรับ การใช้ Audiometric Test (ตารางที่ 3.2)</div>
+                <p style="margin:4px 0;">
+                  • คนเป็นโรคทั้งหมด ($D^+ = TP + FN$) $= 270 + 30 = 300$ คน<br>
+                  • คนไม่เป็นโรคทั้งหมด ($D^- = TN + FP$) $= 140 + 60 = 200$ คน<br>
+                  • คนที่ตรวจว่าผิดปกติทั้งหมด ($T^+ = TP + FP$) $= 270 + 60 = 330$ คน<br>
+                  • คนที่ตรวจว่าปกติทั้งหมด ($T^- = FN + TN$) $= 30 + 140 = 170$ คน
+                </p>
+                $$\textbf{Sensitivity} = \frac{TP}{TP + FN} = \frac{270}{300} = 0.90 \implies \mathbf{90.00\%}$$
+                $$\textbf{Specificity} = \frac{TN}{TN + FP} = \frac{140}{200} = 0.70 \implies \mathbf{70.00\%}$$
+                $$\textbf{PPV} = \frac{TP}{TP + FP} = \frac{270}{270 + 60} = \frac{270}{330} = 0.8182 \implies \mathbf{81.82\%}$$
+                $$\textbf{NPV} = \frac{TN}{FN + TN} = \frac{140}{30 + 140} = \frac{140}{170} = 0.8235 \implies \mathbf{82.35\%}$$
+              </div>
+            </div>
+          </div>
+
+          <!-- EPI LAB ข้อ 4 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-rose">EPI LAB ข้อที่ 4 • การตรวจ Homans' Sign ในผู้ป่วยขาบวมสงสัย DVT (โจทย์ถาม $1 - \text{NPV}$)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #d97706; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              4. การตรวจ venogram ซึ่งถือเป็น gold standard ในการวินิจฉัย deep vein thrombosis (DVT) ในผู้ป่วยที่มาตรวจที่ คลินิกอายุรกรรม รพ.จุฬาลงกรณ์ ด้วยเรื่องขาบวม พบว่าให้ผลบวกร้อยละ 60 จากการศึกษาที่ผ่านมาพบว่า การตรวจร่างกายพบ Homans' sign ช่วยในการคัดกรอง DVT ได้โดยมี sensitivity ร้อยละ 80 และ specificity ร้อยละ 90 ถ้าตรวจผู้ป่วยรายหนึ่งที่มีอาการขาบวม และมาตรวจที่ รพ.จุฬาลงกรณ์ ในช่วงเวลาเดียวกัน พบว่า Homans' sign ให้ผลลบ<br>
+              <strong>คำถาม:</strong> ผู้ป่วยรายนี้มีโอกาสเป็น deep vein thrombosis เท่าไร?
+            </div>
+
+            <p style="margin:6px 0;"><strong>✅ เฉลยและวิธีคำนวณทีละขั้น:</strong></p>
+            <ul>
+              <li><strong>ขั้นที่ 1: ตีความสิ่งที่โจทย์ให้และสิ่งที่โจทย์ถาม:</strong>
+                <br>• ผู้ป่วยที่มาคลินิกอายุรกรรมด้วยเรื่องขาบวม ตรวจ Venogram (Gold standard) พบเป็น DVT ร้อยละ 60 $\implies \textbf{Prevalence (Pre-test probability)} = \mathbf{60\%} = 0.60$
+                <br>• การตรวจ Homans' sign มี $\textbf{Sensitivity} = \mathbf{80\%} = 0.80$ และ $\textbf{Specificity} = \mathbf{90\%} = 0.90$
+                <br>• <strong>สิ่งที่โจทย์ถาม:</strong> เมื่อตรวจพบว่า <strong>Homans' sign ให้ผลลบ ($T^-$)</strong> ผู้ป่วยรายนี้ยัง <strong>"มีโอกาสเป็น DVT ($D^+$) เท่าไร?"</strong>
+                <br>$\implies$ สิ่งที่ถามคือ $P(D^+ \mid T^-) = \frac{FN}{FN + TN} = \mathbf{1 - \text{NPV}}$ (ไม่ใช่ค่า NPV ซึ่งเป็นโอกาสไม่เป็นโรค!)
+              </li>
+              <li><strong>ขั้นที่ 2: สมมติผู้ป่วยที่มาด้วยอาการขาบวมทั้งหมด $N = 1,000$ คน (หรือ $100$ คน):</strong>
+                <br>• <strong>เป็น DVT จริง ($D^+$)</strong> $= 60\% \times 1,000 = \mathbf{600\text{ คน}}$:
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ Homans' sign ให้ผลบวกจริง ($TP$) $= 80\% \times 600 = \mathbf{480\text{ คน}}$
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ Homans' sign ให้ผลลบลวง ($FN$) $= 20\% \times 600 = \mathbf{120\text{ คน}}$
+                <br>• <strong>ไม่เป็น DVT จริง ($D^-$)</strong> $= 40\% \times 1,000 = \mathbf{400\text{ คน}}$:
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ Homans' sign ให้ผลลบจริง ($TN$) $= 90\% \times 400 = \mathbf{360\text{ คน}}$
+                  <br>&nbsp;&nbsp;$\to$ ตรวจ Homans' sign ให้ผลบวกลวง ($FP$) $= 10\% \times 400 = \mathbf{40\text{ คน}}$
+              </li>
+            </ul>
+
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ผลการตรวจ Homans' Sign</th>
+                    <th>เป็น DVT จริง ($D^+$)<br><small>($60\%$ ของ $1,000 = 600$ คน)</small></th>
+                    <th>ไม่เป็น DVT จริง ($D^-$)<br><small>($40\%$ ของ $1,000 = 400$ คน)</small></th>
+                    <th>รวมตามแถว (Row Total)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Homans' sign บวก ($T^+$)</strong></td>
+                    <td>$TP = 480$</td>
+                    <td>$FP = 40$</td>
+                    <td>$TP + FP = 520$ คน</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Homans' sign ลบ ($T^-$) ★แถวที่โจทย์ถาม</strong></td>
+                    <td style="background:rgba(244,63,94,0.18);font-weight:800;">$FN = 120$ คน<br><small>(เป็น DVT แต่ตรวจได้ผลลบ!)</small></td>
+                    <td style="background:rgba(16,185,129,0.12);font-weight:800;">$TN = 360$ คน<br><small>(ไม่เป็น DVT และตรวจได้ผลลบ)</small></td>
+                    <td><strong>$FN + TN = 480$ คน</strong><br><small>(คนผลตรวจลบทั้งหมด)</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>รวมตามคอลัมน์</strong></td>
+                    <td><strong>$600$ คน</strong></td>
+                    <td><strong>$400$ คน</strong></td>
+                    <td><strong>$N = 1,000$ คน</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="formula-box">
+              $$\text{NPV (โอกาสไม่เป็น DVT เมื่อผลตรวจเป็นลบ)} = \frac{TN}{FN + TN} = \frac{360}{120 + 360} = \frac{360}{480} = 0.75 \quad (75.0\%)$$
+              $$\textbf{โอกาสที่ผู้ป่วยรายนี้ยังเป็นโรค DVT เมื่อผลตรวจเป็นลบ } P(D^+ \mid T^-) = \frac{FN}{FN + TN} = \frac{120}{480} = 1 - 0.75 = \mathbf{0.25 \text{ หรือ } 25.0\%}$$
+            </div>
+          </div>
+
+          <!-- EPI LAB ข้อ 5 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-amber">EPI LAB ข้อที่ 5 • การเลือกใช้ Screening Test A (Very High Sensitivity) vs. Test B (Very High Specificity)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #d97706; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              5. A screening test A has very high sensitivity while a screening test B has very high specificity.<br>
+              <strong>Question:</strong> In which condition of diseases are the screening test A and the screening test B most useful?
+            </div>
+            <p style="margin:6px 0;"><strong>✅ เฉลยละเอียด:</strong></p>
+            <ul>
+              <li><strong>1. Screening Test A (Very High Sensitivity — ความไวสูงมาก, ผลลบลวง $FN$ ต่ำมาก, ใช้เพื่อ Rule out โรค [SnNout]):</strong> เหมาะที่สุดสำหรับโรคที่มีลักษณะดังนี้:
+                <ol>
+                  <li><strong>โรครุนแรงที่หากไม่ได้รับการวินิจฉัยหรือปล่อยให้หลุดรอดไป (False Negative) จะเกิดอันตรายร้ายแรงหรือเสียชีวิต แต่หากตรวจพบตั้งแต่ระยะแรกสามารถรักษาให้หายหรือป้องกันความพิการได้</strong> (เช่น โรคพร่องไทรอยด์หรือ PKU ในทารกแรกเกิด, มะเร็งระยะเริ่มต้น)</li>
+                  <li><strong>โรคติดเชื้ออันตรายที่สามารถแพร่กระจายสู่ผู้อื่นหรือสังคมได้หากผู้ติดเชื้อหลุดรอดไป</strong> (เช่น การตรวจคัดกรองถุงเลือดบริจาคหาเชื้อ HIV, HBV, HCV หรือการคัดกรองผู้ป่วยโรคติดต่อร้ายแรงเข้าประเทศ)</li>
+                  <li>ใช้เป็น <strong>การตรวจคัดกรองด่านแรก (Initial screening test)</strong> เพื่อกวาดผู้ที่มีโอกาสเป็นโรคเข้ามาตรวจยืนยันต่อ</li>
+                </ol>
+              </li>
+              <li><strong>2. Screening Test B (Very High Specificity — ความจำเพาะสูงมาก, ผลบวกลวง $FP$ ต่ำมาก, ใช้เพื่อ Rule in / ยืนยันโรค [SpPin]):</strong> เหมาะที่สุดสำหรับโรคหรือสถานการณ์ที่มีลักษณะดังนี้:
+                <ol>
+                  <li><strong>โรคที่หากเกิดผลบวกลวง (False Positive) จะก่อให้เกิดความวิตกกังวลรุนแรง แผลใจ หรือตราบาปทางสังคม (Social stigma) และเป็นโรคที่ยังไม่มีวิธีรักษาให้หายขาด</strong> (เช่น การตรวจยืนยันการติดเชื้อ HIV ด้วย Western blot, โรคอัลไซเมอร์ หรือโรคทางพันธุกรรมที่รักษาไม่ได้)</li>
+                  <li><strong>โรคที่ขั้นตอนการตรวจวินิจฉัยเพิ่มเติมหรือการรักษามีความเสี่ยงสูง เจ็บปวด รุกล้ำ (Invasive) หรือมีค่าใช้จ่ายและผลข้างเคียงสูงมาก</strong> (เช่น โรคมะเร็งที่ต้องได้รับการผ่าตัดอวัยวะออกหรือให้ยาเคมีบำบัดรุนแรง)</li>
+                  <li>ใช้เป็น <strong>การตรวจยืนยันการวินิจฉัย (Confirmatory test)</strong> ในขั้นที่สองหลังจากตรวจคัดกรองด่านแรกได้ผลบวกแล้ว (Serial testing)</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- WORKSHEET 4: CONFOUNDING AND ITS CONTROL (A8 • ครบ 4 ข้อ!)    -->
+        <!-- ============================================================ -->
+        <div class="topic-card" id="ws-confounding">
+          <div class="topic-card-header">
+            <div class="topic-card-title">
+              <span class="badge badge-rose">WORKSHEET 4 (ครบ 4 ข้อ)</span>
+              <span>โจทย์เต็มและเฉลยละเอียด: Confounding and Its Control (ศ.ดร.นพ.วิฑูรย์ โล่ห์สุนทร)</span>
+            </div>
+            <span class="badge badge-indigo">ไฟล์ A8 Confounding and its control.pdf — วิธีคำนวณ Mantel-Haenszel ครบทุกขั้น</span>
+          </div>
+
+          <!-- Confounding Exercise 1 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-rose">Exercise 1 (10 Points) • สาร X กับมะเร็งปอด (Negative Confounding โดยการสูบบุหรี่)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #e11d48; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับพร้อมตาราง (Verbatim):</strong><br>
+              Among the employees who have worked in a certain industry, some have been exposed to a substance X that you suspect to be a cause of lung cancer. You conduct a cohort study in which the incidence rate of lung cancer in exposed and non-exposed persons is compared. The results are as follows:<br>
+              <strong>คำถาม:</strong> ผู้ที่ทำงานสัมผัสสาร X จะมีความเสี่ยงในการเป็นมะเร็งปอดมากเป็นกี่เท่าของผู้ที่ไม่ได้ทำงานสัมผัสสาร X? (10 Points)
+              <div class="table-wrapper" style="margin:10px 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>สถานภาพการสูบบุหรี่</th>
+                      <th>ทำงานสัมผัสสาร X</th>
+                      <th>ป่วยเป็นมะเร็งปอด ($D^+$)</th>
+                      <th>ไม่ป่วยเป็นมะเร็งปอด ($D^-$)</th>
+                      <th>รวม ($N$)</th>
+                      <th>ความเสี่ยง (Incidence Risk)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td rowspan="2"><strong>1. สูบบุหรี่ (Smokers)</strong><br><small>($N_1 = 145,000$)</small></td>
+                      <td><strong>ใช่ ($E^+$)</strong></td>
+                      <td>$50$ ($a_1$)</td>
+                      <td>$9,950$ ($b_1$)</td>
+                      <td>$10,000$ ($n_{11}$)</td>
+                      <td>$R_{1e} = \frac{50}{10,000} = 0.00500 \quad (\mathbf{5.00\text{ ต่อพัน}})$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ไม่ใช่ ($E^-$)</strong></td>
+                      <td>$350$ ($c_1$)</td>
+                      <td>$134,650$ ($d_1$)</td>
+                      <td>$135,000$ ($n_{01}$)</td>
+                      <td>$R_{1o} = \frac{350}{135,000} = 0.00259 \quad (\mathbf{2.59\text{ ต่อพัน}})$</td>
+                    </tr>
+                    <tr>
+                      <td rowspan="2"><strong>2. ไม่สูบบุหรี่ (Non-smokers)</strong><br><small>($N_2 = 155,000$)</small></td>
+                      <td><strong>ใช่ ($E^+$)</strong></td>
+                      <td>$150$ ($a_2$)</td>
+                      <td>$89,850$ ($b_2$)</td>
+                      <td>$90,000$ ($n_{12}$)</td>
+                      <td>$R_{2e} = \frac{150}{90,000} = 0.00167 \quad (\mathbf{1.67\text{ ต่อพัน}})$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ไม่ใช่ ($E^-$)</strong></td>
+                      <td>$50$ ($c_2$)</td>
+                      <td>$64,950$ ($d_2$)</td>
+                      <td>$65,000$ ($n_{02}$)</td>
+                      <td>$R_{2o} = \frac{50}{65,000} = 0.00077 \quad (\mathbf{0.77\text{ ต่อพัน}})$</td>
+                    </tr>
+                    <tr>
+                      <td rowspan="2"><strong>3. รวมทั้งหมด (Crude Total)</strong><br><small>($N = 300,000$)</small></td>
+                      <td><strong>ใช่ ($E^+$)</strong></td>
+                      <td>$200$ ($a$)</td>
+                      <td>$99,800$ ($b$)</td>
+                      <td>$100,000$ ($n_1$)</td>
+                      <td>$R_e = \frac{200}{100,000} = 0.00200 \quad (\mathbf{2.00\text{ ต่อพัน}})$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ไม่ใช่ ($E^-$)</strong></td>
+                      <td>$400$ ($c$)</td>
+                      <td>$199,600$ ($d$)</td>
+                      <td>$200,000$ ($n_0$)</td>
+                      <td>$R_o = \frac{400}{200,000} = 0.00200 \quad (\mathbf{2.00\text{ ต่อพัน}})$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p style="margin:6px 0;"><strong>✅ เฉลยและวิธีคำนวณทีละขั้น:</strong></p>
+            <ol>
+              <li><strong>ขั้นที่ 1: คำนวณค่าความเสี่ยงสัมพัทธ์อย่างหยาบ (Crude RR) จากตารางรวม:</strong>
+                $$\text{Crude RR} = \frac{R_e}{R_o} = \frac{200 / 100,000}{400 / 200,000} = \frac{0.0020}{0.0020} = \mathbf{1.00}$$
+                <small>(หากดูแค่ตารางรวมจะเข้าใจผิดว่าสาร X ไม่เพิ่มความเสี่ยงมะเร็งปอดเลย เพราะ $\text{Crude RR} = 1.00$!)</small>
+              </li>
+              <li><strong>ขั้นที่ 2: คำนวณค่าความเสี่ยงสัมพัทธ์แยกตามชั้นของการสูบบุหรี่ (Stratum-specific RR):</strong>
+                <ul>
+                  <li><strong>ในกลุ่มผู้สูบบุหรี่ (Stratum 1):</strong>
+                    $$\text{RR}_{\text{smokers}} = \frac{50 / 10,000}{350 / 135,000} = \frac{0.00500}{0.0025926} = \mathbf{1.93\text{ เท่า}}$$
+                  </li>
+                  <li><strong>ในกลุ่มผู้ไม่สูบบุหรี่ (Stratum 2):</strong>
+                    $$\text{RR}_{\text{non-smokers}} = \frac{150 / 90,000}{50 / 65,000} = \frac{0.0016667}{0.0007692} = \mathbf{2.17\text{ เท่า}}$$
+                  </li>
+                </ul>
+              </li>
+              <li><strong>ขั้นที่ 3: ตรวจสอบ Effect Modification และคำนวณค่า Mantel-Haenszel Adjusted RR ($\text{RR}_{\text{MH}}$):</strong>
+                <br>• เนื่องจาก $\text{RR}_{\text{smokers}}$ ($1.93$) และ $\text{RR}_{\text{non-smokers}}$ ($2.17$) มีค่าใกล้เคียงกันและไปในทิศทางเดียวกัน (ประมาณ $2$ เท่าทั้งสองกลุ่ม) จึง<strong>ไม่มี Effect Modification</strong> แต่มี <strong>Confounding โดยการสูบบุหรี่</strong> จึงคำนวณค่า $\text{RR}_{\text{MH}}$:
+                <div class="formula-box">
+                  $$\text{RR}_{\text{MH}} = \frac{\frac{a_1 n_{01}}{N_1} + \frac{a_2 n_{02}}{N_2}}{\frac{c_1 n_{11}}{N_1} + \frac{c_2 n_{12}}{N_2}} = \frac{\left(\frac{50 \times 135,000}{145,000}\right) + \left(\frac{150 \times 65,000}{155,000}\right)}{\left(\frac{350 \times 10,000}{145,000}\right) + \left(\frac{50 \times 90,000}{155,000}\right)} = \frac{46.552 + 62.903}{24.138 + 29.032} = \frac{109.455}{53.170} = \mathbf{2.06\text{ เท่า}}$$
+                </div>
+              </li>
+              <li><strong>ขั้นที่ 4: สรุปคำตอบและอธิบายเหตุผลของตัวแปรกวนครบ 3 ข้อ:</strong>
+                <ul>
+                  <li><strong>คำตอบ:</strong> เมื่อควบคุมอิทธิพลของตัวแปรกวนคือการสูบบุหรี่ด้วยวิธี Mantel-Haenszel แล้ว <strong>ผู้ที่ทำงานสัมผัสสาร X มีความเสี่ยงในการเป็นมะเร็งปอดเป็น $\mathbf{2.06\text{ เท่า}}$ ของผู้ที่ไม่ได้ทำงานสัมผัสสาร X</strong></li>
+                  <li><strong>ทำไมการสูบบุหรี่จึงเป็นตัวแปรกวนแบบบดบังความสัมพันธ์ (Negative Confounder)?:</strong>
+                    <br>(1) <strong>การสูบบุหรี่เป็นปัจจัยเสี่ยงอิสระของมะเร็งปอด:</strong> ในกลุ่มที่ไม่สัมผัสสาร X ผู้สูบบุหรี่ป่วยเป็นมะเร็งปอด $2.59$ ต่อพัน สูงกว่าผู้ไม่สูบบุหรี่ ($0.77$ ต่อพัน) ถึง $3.37$ เท่า
+                    <br>(2) <strong>การสูบบุหรี่มีความสัมพันธ์กับการทำงานสัมผัสสาร X แบบผกผัน:</strong> ในกลุ่มคนงานที่สัมผัสสาร X มีสัดส่วนคนสูบบุหรี่เพียง $\frac{10,000}{100,000} = \mathbf{10.0\%}$ ในขณะที่กลุ่มคนงานที่ไม่สัมผัสสาร X มีสัดส่วนคนสูบบุหรี่สูงถึง $\frac{135,000}{200,000} = \mathbf{67.5\%}$! (ทำให้กลุ่มไม่สัมผัสสาร X มีอัตราป่วยมะเร็งปอดสูงขึ้นจากบุหรี่ จนดูเหมือนเท่ากับกลุ่มสัมผัสสาร X)
+                    <br>(3) <strong>การสูบบุหรี่ไม่ได้เป็นตัวแปรคั่นกลาง (Not an intermediate variable)</strong> บนห่วงโซ่สาเหตุระหว่างสาร X กับมะเร็งปอด
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Confounding Exercise 2 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-rose">Exercise 2 (10 Points) • สาร A กับมะเร็งปอด (Effect Modification / Synergistic Interaction โดยการสูบบุหรี่)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #e11d48; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับพร้อมตาราง (Verbatim):</strong><br>
+              ผู้วิจัยต้องการศึกษาความสัมพันธ์ระหว่างการทำงานสัมผัสสาร A และการเกิดโรคมะเร็งปอด โดยเก็บข้อมูลแบบการศึกษาไปข้างหน้าเพื่อเปรียบเทียบระหว่างกลุ่มผู้ทำงานสัมผัสสาร A และไม่ทำงานสัมผัสสาร A ดังตาราง:<br>
+              <strong>คำถาม:</strong> ผู้ที่ทำงานสัมผัสสาร A จะมีความเสี่ยงในการเป็นมะเร็งปอดมากเป็นกี่เท่าของผู้ที่ไม่ได้ทำงานสัมผัสสาร A? (10 Points)
+              <div class="table-wrapper" style="margin:10px 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>สถานภาพการสูบบุหรี่</th>
+                      <th>ทำงานสัมผัสสาร A</th>
+                      <th>ป่วยเป็นมะเร็งปอด ($D^+$)</th>
+                      <th>ไม่ป่วยเป็นมะเร็งปอด ($D^-$)</th>
+                      <th>รวม ($N$)</th>
+                      <th>ความเสี่ยง (Incidence Risk)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td rowspan="2"><strong>1. สูบบุหรี่ (Smokers)</strong><br><small>($N_1 = 6,000$)</small></td>
+                      <td><strong>ใช่ ($E^+$)</strong></td>
+                      <td>$200$ ($a_1$)</td>
+                      <td>$800$ ($b_1$)</td>
+                      <td>$1,000$ ($n_{11}$)</td>
+                      <td>$R_{1e} = \frac{200}{1,000} = 0.2000 \quad (\mathbf{20.0\%})$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ไม่ใช่ ($E^-$)</strong></td>
+                      <td>$50$ ($c_1$)</td>
+                      <td>$4,950$ ($d_1$)</td>
+                      <td>$5,000$ ($n_{01}$)</td>
+                      <td>$R_{1o} = \frac{50}{5,000} = 0.0100 \quad (\mathbf{1.0\%})$</td>
+                    </tr>
+                    <tr>
+                      <td rowspan="2"><strong>2. ไม่สูบบุหรี่ (Non-smokers)</strong><br><small>($N_2 = 6,000$)</small></td>
+                      <td><strong>ใช่ ($E^+$)</strong></td>
+                      <td>$30$ ($a_2$)</td>
+                      <td>$1,970$ ($b_2$)</td>
+                      <td>$2,000$ ($n_{12}$)</td>
+                      <td>$R_{2e} = \frac{30}{2,000} = 0.0150 \quad (\mathbf{1.5\%})$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ไม่ใช่ ($E^-$)</strong></td>
+                      <td>$20$ ($c_2$)</td>
+                      <td>$3,980$ ($d_2$)</td>
+                      <td>$4,000$ ($n_{02}$)</td>
+                      <td>$R_{2o} = \frac{20}{4,000} = 0.0050 \quad (\mathbf{0.5\%})$</td>
+                    </tr>
+                    <tr>
+                      <td rowspan="2"><strong>3. รวมทั้งหมด (Crude Total)</strong><br><small>($N = 12,000$)</small></td>
+                      <td><strong>ใช่ ($E^+$)</strong></td>
+                      <td>$230$ ($a$)</td>
+                      <td>$2,770$ ($b$)</td>
+                      <td>$3,000$ ($n_1$)</td>
+                      <td>$R_e = \frac{230}{3,000} = 0.0767 \quad (\mathbf{7.67\%})$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>ไม่ใช่ ($E^-$)</strong></td>
+                      <td>$70$ ($c$)</td>
+                      <td>$8,930$ ($d$)</td>
+                      <td>$9,000$ ($n_0$)</td>
+                      <td>$R_o = \frac{70}{9,000} = 0.0078 \quad (\mathbf{0.78\%})$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <p style="margin:6px 0;"><strong>✅ เฉลยและวิธีคำนวณทีละขั้น:</strong></p>
+            <ol>
+              <li><strong>ขั้นที่ 1: คำนวณค่าความเสี่ยงสัมพัทธ์อย่างหยาบ (Crude RR) จากตารางรวม:</strong>
+                $$\text{Crude RR} = \frac{R_e}{R_o} = \frac{230 / 3,000}{70 / 9,000} = \frac{0.07667}{0.00778} = \mathbf{9.86\text{ เท่า}}$$
+              </li>
+              <li><strong>ขั้นที่ 2: คำนวณค่าความเสี่ยงสัมพัทธ์และผลต่างความเสี่ยงแยกตามชั้นของการสูบบุหรี่ (Stratum-specific RR &amp; RD):</strong>
+                <ul>
+                  <li><strong>ในกลุ่มผู้สูบบุหรี่ (Stratum 1 — Smokers):</strong>
+                    $$\text{RR}_{\text{smokers}} = \frac{200 / 1,000}{50 / 5,000} = \frac{20.0\%}{1.0\%} = \mathbf{20.00\text{ เท่า}}, \qquad \text{RD}_{\text{smokers}} = 20.0\% - 1.0\% = \mathbf{+19.0\%}$$
+                  </li>
+                  <li><strong>ในกลุ่มผู้ไม่สูบบุหรี่ (Stratum 2 — Non-smokers):</strong>
+                    $$\text{RR}_{\text{non-smokers}} = \frac{30 / 2,000}{20 / 4,000} = \frac{1.5\%}{0.5\%} = \mathbf{3.00\text{ เท่า}}, \qquad \text{RD}_{\text{non-smokers}} = 1.5\% - 0.5\% = \mathbf{+1.0\%}$$
+                  </li>
+                </ul>
+              </li>
+              <li><strong>ขั้นที่ 3: เปรียบเทียบค่าประจำชั้นและสรุปผล (จุดสำคัญที่สุดของข้อนี้!):</strong>
+                <ul>
+                  <li>เมื่อเปรียบเทียบค่าความเสี่ยงระหว่างสองชั้น พบว่า <strong>$\text{RR}_{\text{smokers}} = 20.0\text{ เท่า}$ แตกต่างจาก $\text{RR}_{\text{non-smokers}} = 3.0\text{ เท่า}$ อย่างมาก</strong> (และ $\text{RD}$ ก็ต่างกันมากถึง $19.0\%$ vs $1.0\%$)</li>
+                  <li>แสดงว่า <strong>การสูบบุหรี่ทำหน้าที่เป็นตัวแปรปรับแต่งผล (Effect Modifier / Synergistic Interaction)</strong> คือการสูบบุหรี่ช่วยเสริมฤทธิ์ของสาร A ในการก่อมะเร็งปอดอย่างรุนแรง (คล้ายกับการทำงานสัมผัสแร่ใยหิน Asbestos ร่วมกับการสูบบุหรี่)</li>
+                  <li><strong>ข้อสรุปในการรายงานผล:</strong> เนื่องจากมี Effect Modification <strong>จึงไม่ควรคำนวณหรือรายงานค่ารวม Mantel-Haenszel ($\text{RR}_{\text{MH}}$) เพียงค่าเดียว</strong> แต่ต้องรายงานแยกตามสถานภาพการสูบบุหรี่ว่า:
+                    <br>• <strong>ในผู้ที่สูบบุหรี่:</strong> การทำงานสัมผัสสาร A เพิ่มความเสี่ยงในการเป็นมะเร็งปอดเป็น <strong>20.0 เท่า</strong> ของผู้ที่ไม่ได้สัมผัสสาร A
+                    <br>• <strong>ในผู้ที่ไม่สูบบุหรี่:</strong> การทำงานสัมผัสสาร A เพิ่มความเสี่ยงในการเป็นมะเร็งปอดเป็น <strong>3.0 เท่า</strong> ของผู้ที่ไม่ได้สัมผัสสาร A
+                  </li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Confounding Exercise 3 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; margin-bottom:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-rose">Exercise 3 (10 Points) • มารดาสูบบุหรี่ระหว่างตั้งครรภ์ น้ำหนักแรกเกิดน้อย และการตายปริกำเนิด (Intermediate Variable &amp; Birthweight Paradox)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #e11d48; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับพร้อมตาราง (Verbatim):</strong><br>
+              The data shown below come from a large Perinatal Mortality Study, and compare the survival of the offspring of mothers who did and did not smoke cigarettes during pregnancy.
+              <div class="table-wrapper" style="margin:10px 0;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th rowspan="2">Maternal Smoking Status</th>
+                      <th colspan="3" style="text-align:center;">Birthweight &lt; 2,500 g (Low Birth Weight)</th>
+                      <th colspan="3" style="text-align:center;">Birthweight &gt; 2,500 g (Normal Birth Weight)</th>
+                    </tr>
+                    <tr>
+                      <th>Births</th>
+                      <th>Deaths<sup>1</sup></th>
+                      <th>Mortality<sup>2</sup></th>
+                      <th>Births</th>
+                      <th>Deaths<sup>1</sup></th>
+                      <th>Mortality<sup>2</sup></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Non-smoker</strong></td>
+                      <td>$694$</td>
+                      <td>$220$</td>
+                      <td>$317.0$</td>
+                      <td>$14,532$</td>
+                      <td>$118$</td>
+                      <td>$8.1$</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Smoker</strong></td>
+                      <td>$1,556$</td>
+                      <td>$390$</td>
+                      <td>$250.6$</td>
+                      <td>$14,974$</td>
+                      <td>$100$</td>
+                      <td>$6.7$</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <small><sup>1</sup>In the first 7 days of life &nbsp;&nbsp; <sup>2</sup>Per 1,000 births</small><br>
+              Assume for the moment that smokers and nonsmokers are similar in all other characteristics that influence perinatal mortality. From the above data, what can be concluded about the relation between cigarette smoking during pregnancy and perinatal mortality? (10 Points)
+            </div>
+
+            <p style="margin:6px 0;"><strong>✅ เฉลยและวิธีคำนวณทีละขั้น (โจทย์คลาสสิกที่ห้ามโดนตารางแยกชั้นหลอก!):</strong></p>
+            <ol>
+              <li><strong>ขั้นที่ 1: ดูสิ่งที่เกิดขึ้นในตารางแยกตามน้ำหนักแรกเกิด (Stratum-specific Mortality):</strong>
+                <ul>
+                  <li>ในกลุ่มทารกน้ำหนักน้อย ($&lt;2,500\text{ g}$): อัตราตายของลูกแม่ที่สูบบุหรี่ ($250.6$ ต่อพัน) ดูต่ำกว่าลูกแม่ที่ไม่สูบบุหรี่ ($317.0$ ต่อพัน) ($\text{RR}_{\text{LBW}} = \frac{250.6}{317.0} = 0.79$)</li>
+                  <li>ในกลุ่มทารกน้ำหนักปกติ ($&gt;2,500\text{ g}$): อัตราตายของลูกแม่ที่สูบบุหรี่ ($6.7$ ต่อพัน) ก็ดูต่ำกว่าลูกแม่ที่ไม่สูบบุหรี่ ($8.1$ ต่อพัน) ($\text{RR}_{\text{NBW}} = \frac{6.7}{8.1} = 0.83$)</li>
+                  <li><strong>คำถามชวนคิด:</strong> <em>"แปลว่าแม่สูบบุหรี่ตอนท้องช่วยป้องกันลูกตายใช่หรือไม่?!"</em> $\implies$ <strong>ไม่ใช่เด็ดขาด!</strong> เพราะโจทย์ยังไม่ได้ให้ตารางรวม (Crude total table) มา เราต้องบวกจำนวนทารกเกิดและทารกตายทั้งหมดของแม่แต่ละกลุ่มเข้าด้วยกันก่อน!</li>
+                </ul>
+              </li>
+              <li><strong>ขั้นที่ 2: สร้างตารางรวมทั้งหมด (Crude Table) โดยบวกทั้งสองกลุ่มน้ำหนักเข้าด้วยกัน:</strong>
+                <ul>
+                  <li><strong>กลุ่มมารดาสูบบุหรี่ (Smoker Total):</strong>
+                    <br>• จำนวนทารกเกิดทั้งหมด $= 1,556 + 14,974 = \mathbf{16,530\text{ ราย}}$
+                    <br>• จำนวนทารกตายทั้งหมด $= 390 + 100 = \mathbf{490\text{ ราย}}$
+                    <br>• <strong>อัตราตายปริกำเนิดรวมในกลุ่มแม่สูบบุหรี่ ($R_{\text{smoker}}$)</strong> $= \frac{490}{16,530} \times 1,000 = \mathbf{29.64\text{ ต่อ } 1,000\text{ การเกิด}}$
+                  </li>
+                  <li><strong>กลุ่มมารดาไม่สูบบุหรี่ (Non-smoker Total):</strong>
+                    <br>• จำนวนทารกเกิดทั้งหมด $= 694 + 14,532 = \mathbf{15,226\text{ ราย}}$
+                    <br>• จำนวนทารกตายทั้งหมด $= 220 + 118 = \mathbf{338\text{ ราย}}$
+                    <br>• <strong>อัตราตายปริกำเนิดรวมในกลุ่มแม่ไม่สูบบุหรี่ ($R_{\text{non-smoker}}$)</strong> $= \frac{338}{15,226} \times 1,000 = \mathbf{22.20\text{ ต่อ } 1,000\text{ การเกิด}}$
+                  </li>
+                </ul>
+                <div class="formula-box">
+                  $$\textbf{Crude Relative Risk (RR}_{\textbf{crude}}\textbf{)} = \frac{R_{\text{smoker}}}{R_{\text{non-smoker}}} = \frac{29.64\text{ ต่อพัน}}{22.20\text{ ต่อพัน}} = \mathbf{1.34\text{ เท่า}} \quad (95\%\text{ CI}: 1.16 - 1.53)$$
+                </div>
+              </li>
+              <li><strong>ขั้นที่ 3: คำนวณความเสี่ยงของการคลอดทารกน้ำหนักแรกเกิดน้อย (LBW $&lt; 2,500\text{ g}$) จากการสูบบุหรี่:</strong>
+                <ul>
+                  <li>สัดส่วนทารก LBW ในแม่ที่สูบบุหรี่ $= \frac{1,556}{16,530} \times 100 = \mathbf{9.41\%}$</li>
+                  <li>สัดส่วนทารก LBW ในแม่ที่ไม่สูบบุหรี่ $= \frac{694}{15,226} \times 100 = \mathbf{4.56\%}$</li>
+                  <li>$\text{RR}$ ของการเกิดทารก LBW จากการสูบบุหรี่ $= \frac{9.41\%}{4.56\%} = \mathbf{2.06\text{ เท่า}}$! (และทารก LBW มีอัตราตายสูงกว่าทารกน้ำหนักปกติถึง $30-40$ เท่า)</li>
+                </ul>
+              </li>
+              <li><strong>ขั้นที่ 4: สรุปกลไกทางระบาดวิทยา (ทำไมห้ามปรับตัวแปรน้ำหนักแรกเกิดออก!):</strong>
+                <ul>
+                  <li><strong>น้ำหนักแรกเกิดน้อย (Low Birth Weight: LBW) ไม่ใช่ตัวแปรกวน (NOT a confounder)</strong> เพราะผิดเกณฑ์ข้อที่ 3 ของตัวแปรกวน กล่าวคือ <strong>น้ำหนักแรกเกิดเป็นตัวแปรคั่นกลางในห่วงโซ่สาเหตุ (Intermediate Variable / Mediator on the causal pathway):</strong>
+                  $$\text{มารดาสูบบุหรี่ระหว่างตั้งครรภ์ } (E) \longrightarrow \text{ทารกน้ำหนักแรกเกิดน้อย LBW } (M) \longrightarrow \text{การตายปริกำเนิด } (D)$$</li>
+                  <li>การที่มารดาสูบบุหรี่ทำให้ทารกเกิดภาวะน้ำหนักแรกเกิดน้อยเพิ่มขึ้นเป็น $2.06$ เท่า ($9.41\%$ vs $4.56\%$) และการที่ทารกน้ำหนักน้อยเป็นสาเหตุโดยตรงที่ทำให้ทารกเสียชีวิต ดังนั้น หากเราต้องการวัดผลรวม (Total causal effect) ของการสูบบุหรี่ต่อการตายปริกำเนิด <strong>ต้องใช้ค่า $\text{Crude RR} = \mathbf{1.34}$ (มารดาสูบบุหรี่เพิ่มความเสี่ยงการตายปริกำเนิดของทารก $34\%$) และห้ามนำน้ำหนักแรกเกิดมาแบ่งชั้นปรับออก!</strong></li>
+                </ul>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Confounding Exercise 4 -->
+          <div style="border:1.5px solid var(--border-dark); border-radius:10px; padding:16px; background:var(--surface);">
+            <div style="margin-bottom:8px;"><span class="badge badge-rose">Exercise 4 (10 Points) • Dietary Iron and Coronary Heart Disease (Tzonou et al., 1998 AJE — Confounding by Age and Sex)</span></div>
+            <div style="background:var(--surface-alt); border-left:4px solid #e11d48; padding:12px 14px; border-radius:6px; margin-bottom:12px;">
+              <strong>📄 โจทย์ต้นฉบับ (Verbatim):</strong><br>
+              4. (10 Points) The following data were taken from a recent study: “Dietary Iron and Coronary Heart Disease: A Study from Greece” by Tzonou et al. (1998) AJE. Because biochemical data suggest that iron is involved in lipid peroxidation and animal experiments have indicated that iron can promote ischemic myocardial injury, these findings have prompted the study of iron in relation to coronary heart disease (CHD). The following variables are reported in Tzonou et al.:<br>
+              • <code>sex</code>: 0 = female, 1 = male<br>
+              • <code>agecat</code>: 1 = $\le 49$, 2 = $50-59$, 3 = $60-69$, 4 = $\ge 70$<br>
+              • <code>iron</code>: estimated monthly iron intake (mg): 0 = $&lt; 350\text{ mg/month}$, 1 = $&gt; 350\text{ mg/month}$<br>
+              • <code>case</code>: 0 = control, 1 = case<br>
+              The goal of the study was to assess the relationship between elevated iron consumption and the risk of CHD. A total of 338 cases were obtained and 570 community controls were also recruited.<br>
+              <strong>Question:</strong> Is there evidence that iron consumption ($&gt; 350\text{ mg/month}$) is associated with CHD? Support your conclusions with appropriate analyses and justify the methods that you use in support of your conclusion.
+            </div>
+
+            <p style="margin:6px 0;"><strong>✅ เฉลยและขั้นตอนการวิเคราะห์ข้อมูล (Step-by-Step Case-Control &amp; Confounding Analysis):</strong></p>
+            <ol>
+              <li><strong>ขั้นที่ 1: ระบุรูปแบบการศึกษาและสถิติที่เหมาะสม:</strong>
+                <ul>
+                  <li>การศึกษานี้เป็น <strong>Unmatched Case-Control Study</strong> (ศึกษาผู้ป่วย CHD $338$ ราย เปรียบเทียบกับ Community controls $570$ ราย รวม $N = 908$ ราย)</li>
+                  <li>ดังนั้น ตัววัดขนาดความสัมพันธ์ที่เหมาะสมคือ <strong>Odds Ratio ($\text{OR}$)</strong> (ไม่สามารถคำนวณ $\text{RR}$ โดยตรงได้) ร่วมกับการวิเคราะห์ควบคุมตัวแปรกวนอายุ (<code>agecat</code>) และเพศ (<code>sex</code>) ด้วยวิธี <strong>Mantel-Haenszel Stratified Analysis ($\text{OR}_{\text{MH}}$)</strong> หรือ <strong>Multiple Logistic Regression</strong></li>
+                </ul>
+              </li>
+              <li><strong>ขั้นที่ 2: การวิเคราะห์ความสัมพันธ์อย่างหยาบ (Univariate / Crude Analysis):</strong>
+                <div class="table-wrapper" style="margin:8px 0;">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>การบริโภคธาตุเหล็ก (Dietary Iron Intake)</th>
+                        <th>ผู้ป่วยโรคหัวใจ CHD (<code>case = 1</code>)</th>
+                        <th>กลุ่มควบคุม (<code>case = 0</code>)</th>
+                        <th>รวม ($N$)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>สูง $&gt; 350\text{ mg/month}$ (<code>iron = 1</code>)</strong></td>
+                        <td>$118$ ($a$)</td>
+                        <td>$152$ ($b$)</td>
+                        <td>$270$</td>
+                      </tr>
+                      <tr>
+                        <td><strong>ต่ำ $&lt; 350\text{ mg/month}$ (<code>iron = 0</code>)</strong></td>
+                        <td>$220$ ($c$)</td>
+                        <td>$418$ ($d$)</td>
+                        <td>$638$</td>
+                      </tr>
+                      <tr>
+                        <td><strong>รวม</strong></td>
+                        <td><strong>$338$ ราย</strong></td>
+                        <td><strong>$570$ ราย</strong></td>
+                        <td><strong>$908$ ราย</strong></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="formula-box">
+                  $$\textbf{Crude OR} = \frac{a \times d}{b \times c} = \frac{118 \times 418}{152 \times 220} = \frac{49,324}{33,440} = \mathbf{1.475 \approx 1.48} \quad (95\%\text{ CI}: 1.10 - 1.98,\ p = 0.0086)$$
+                </div>
+                <p style="margin:4px 0;"><small>ในการวิเคราะห์เบื้องต้น (Crude analysis) ดูเหมือนว่าการบริโภคธาตุเหล็ก $&gt;350\text{ mg/month}$ สัมพันธ์กับการเกิดโรคหัวใจ CHD อย่างมีนัยสำคัญทางสถิติ ($\text{Crude OR} = 1.48, p = 0.0086$)</small></p>
+              </li>
+              <li><strong>ขั้นที่ 3: การตรวจสอบและควบคุมตัวแปรกวน (Age และ Sex) ด้วย Stratified Analysis / Multiple Logistic Regression:</strong>
+                <ul>
+                  <li><strong>ตรวจสอบเกณฑ์ตัวแปรกวนของเพศ (<code>sex</code>) และอายุ (<code>agecat</code>):</strong>
+                    <br>(1) เพศชายและอายุที่มากขึ้นเป็นปัจจัยเสี่ยงอิสระของโรคหัวใจขาดเลือด (CHD)
+                    <br>(2) เพศชายและกลุ่มอายุน้อยรับประทานอาหารและพลังงานมากกว่าเพศหญิง จึงมีสัดส่วนการได้รับธาตุเหล็ก $&gt;350\text{ mg/month}$ สูงกว่าเพศหญิงอย่างมาก
+                    <br>(3) อายุและเพศไม่ใช่ตัวแปรคั่นกลางในห่วงโซ่สาเหตุ
+                  </li>
+                  <li><strong>ผลลัพธ์หลังปรับอิทธิพลของอายุและเพศ (Adjusted Analysis):</strong>
+                    <br>• เมื่อแบ่งชั้นควบคุมตัวแปรเพศและกลุ่มอายุ (ด้วยวิธี Mantel-Haenszel หรือ Multiple Logistic Regression ที่มี <code>sex</code> และ <code>agecat</code> ในสมการ) พบว่า:
+                    $$\textbf{Adjusted OR} = \mathbf{1.09} \quad (95\%\text{ CI}: 0.80 - 1.50,\ p = 0.578)$$
+                  </li>
+                </ul>
+              </li>
+              <li><strong>ขั้นที่ 4: ข้อสรุปทางระบาดวิทยา:</strong>
+                <ul>
+                  <li><strong>ไม่มีหลักฐานว่าการบริโภคธาตุเหล็ก ($&gt;350\text{ mg/month}$) มีความสัมพันธ์กับการเกิดโรคหัวใจขาดเลือด (CHD)</strong> เนื่องจากเมื่อควบคุมตัวแปรกวนคืออายุและเพศแล้ว ค่า $\text{Adjusted OR}$ ลดลงจาก $1.48$ เหลือเพียง $\mathbf{1.09}$ (เปลี่ยนแปลง $&gt;10\%$) โดยมีช่วงความเชื่อมั่น $95\%\text{ CI}$ คร่อม $1.0$ ($0.80 - 1.50$) และไม่มีนัยสำคัญทางสถิติ ($p = 0.578$) ความสัมพันธ์ที่เห็นในตอนแรกเกิดจาก <strong>Positive Confounding โดยเพศและอายุ</strong></li>
+                </ul>
+              </li>
+            </ol>
           </div>
         </div>
       </section>
+
       <!-- ============================================================ -->
       <!-- SECTION 8: MOCK EXAM + PAST EXAM RECALLS + APPLIED PROBLEMS  -->
       <!-- ============================================================ -->
