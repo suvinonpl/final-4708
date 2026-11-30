@@ -1223,6 +1223,7 @@
       <a class="nav-item" href="#experimental-study" data-kw="l6 experimental rct quasi phase 1 2 3 4 randomization blinding contamination co-intervention itt per protocol nnt clinical significance zidovudine mefloquine">🧪 2. Experimental Study &amp; RCT (L6 • อ.นรินทร์)</a>
       <a class="nav-item" href="#association-causation" data-kw="l7 l8 association causation chance bias confounding bradford hill temporality necessary sufficient cross-sectional ฟาร์มเป็ด">🔗 3. Association &amp; Causation (L7–8 • อ.นรินทร์)</a>
       <a class="nav-item" href="#surveillance-outbreak" data-kw="l9 surveillance active passive afp outbreak epidemic curve point source propagated herd immunity r0 attack rate โรงแรม">🦠 4. Surveillance &amp; Outbreak (L9 • อ.ธนภูมิ)</a>
+      <a class="nav-item nav-exam" href="#epicurve-exposure-visual" data-kw="epidemic curve exposure period exposure time incubation period กราฟ ระยะฟักตัว อ.เอ อ.ธนภูมิ">📊 4.1 กราฟ Epidemic Curve &amp; คำนวณ Exposure Period (ออกสอบ!)</a>
       <a class="nav-item" href="#screening-diagnostic" data-kw="screening diagnostic sensitivity specificity ppv npv prevalence roc cut-off parallel serial dvt hiv breast cancer อ.อัครินทร์">🔬 5. Screening &amp; Diagnostic Test (อ.อัครินทร์)</a>
       <a class="nav-item" href="#confounding-control" data-kw="l11 confounding effect modification interaction mantel haenszel simpson paradox baldness chd หัวล้าน อ.วิฑูรย์">⚖️ 6. Confounding &amp; Control (L11 • อ.วิฑูรย์)</a>
 
@@ -1477,6 +1478,28 @@
               <br>• <em>Epidemic Curve บอกอะไร?:</em> (1) รูปแบบการระบาด (<strong>Point-source</strong> = พุ่งขึ้นลงใน 1 ระยะฟักตัว) (2) แนวโน้มเวลาและขนาด (3) Outliers (4) ระยะฟักตัวและชนิดเชื้อ (5) <strong>การคำนวณเวลาสัมผัสโรค</strong> (นับจาก Peak ย้อนหลังไปเท่ากับ Median incubation period)
               <br>• <em>การคำนวณตารางอาหาร:</em> แสดงวิธีทำ $AR_{\text{ate}} = \frac{a}{a+b}$, $AR_{\text{not ate}} = \frac{c}{c+d}$, $\text{RR} = \frac{AR_{\text{ate}}}{AR_{\text{not ate}}}$, และ $\text{ARD} = AR_{\text{ate}} - AR_{\text{not ate}}$ แล้วเลือกอาหารที่มี <strong>$\text{RR}$ และ $\text{ARD}$ สูงที่สุด</strong>
             </li>
+          </ul>
+          <div style="background:var(--surface); border:1.5px solid #e11d48; border-radius:10px; padding:12px; margin:10px 0;">
+            <div style="font-weight:800; color:#e11d48; font-size:14px; margin-bottom:8px;">🔥 จุดเน้นออกสอบ อ.เอ (15 คะแนน): รูปกราฟวิธีคำนวณหา Exposure Period / Exposure Time จาก Epidemic Curve</div>
+            <div class="grid-2" style="gap:10px;">
+              <div>
+                <img src="images/slide_L9_p75.png" alt="Slide 75 Exposure Time Calculation" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+                <div style="font-size:12.5px; margin-top:4px;"><strong>กรณีที่ 1 (สไลด์ 75 — รู้ระยะฟักตัว ย้อนหา Exposure Period):</strong><br>
+                ① ลากจาก <strong>Peak</strong> ถอยหลังไปเท่ากับ <strong>Median IP</strong> (เส้นสีส้ม)<br>
+                ② ลากจาก <strong>รายแรก (First case)</strong> ถอยหลังไปเท่ากับ <strong>Min IP</strong> (เส้นสีชมพู)<br>
+                ③ ช่วงระหว่างปลายลูกศรทั้งสอง (ปีกกาสีม่วง) คือ <strong><u>Exposure Time / Exposure Period</u></strong>!</div>
+              </div>
+              <div>
+                <img src="images/slide_L9_p77.png" alt="Slide 77 Incubation Period Calculation" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+                <div style="font-size:12.5px; margin-top:4px;"><strong>กรณีที่ 2 (สไลด์ 77 &amp; 79 — รู้เวลาสัมผัสโรค เดินหน้าหาระยะฟักตัว):</strong><br>
+                • <strong>Min IP</strong> = รายแรก $-$ เวลาสัมผัสโรค<br>
+                • <strong>Median IP</strong> = ยอดกราฟ (Peak) $-$ เวลาสัมผัสโรค<br>
+                • <strong>Max IP</strong> = รายสุดท้ายของกลุ่มหลัก (ไม่นับ Outlier) $-$ เวลาสัมผัสโรค</div>
+              </div>
+            </div>
+            <div style="margin-top:8px; text-align:right;"><a href="#epicurve-exposure-visual" style="font-weight:800; color:var(--accent); text-decoration:underline;">👉 คลิกดูคู่มือกราฟ Epidemic Curve ครบทั้ง 8 สไลด์ + โจทย์ฝึกคำนวณละเอียดด้านล่าง</a></div>
+          </div>
+          <ul>
           </ul>
 
           <h4>2. แพตเทิร์นเขียนตอบ อ.วิฑูรย์ (21 คะแนน: คำนวณ RR/OR + แปลผล + Confounder 3 ข้อ)</h4>
@@ -2368,6 +2391,187 @@
           </div>
 
         </div>
+
+        <!-- 3.4 DEDICATED VISUAL MASTERCLASS: EPIDEMIC CURVE & EXPOSURE PERIOD -->
+        <div class="topic-card" id="epicurve-exposure-visual" style="border: 2px solid #059669; box-shadow: 0 8px 24px rgba(5,150,105,0.10);">
+          <div class="topic-card-header">
+            <div class="topic-card-title">
+              <span class="badge badge-emerald">TOPIC 3.4 • HIGH-YIELD VISUAL GUIDE</span>
+              <span>เจาะลึกกราฟ Epidemic Curve และการคำนวณหาช่วงเวลาสัมผัสโรค (Exposure Period) &amp; ระยะฟักตัว (ครบทุกภาพจากสไลด์ อ.ธนภูมิ)</span>
+            </div>
+            <span class="badge badge-rose">ออกสอบข้อเขียน อ.เอ 15 คะแนน!</span>
+          </div>
+
+          <p>
+            สรุปวิธีอ่านกราฟ <strong>Epidemic Curve (Epidemiologic Curve)</strong> และวิธีแสดงวิธีทำคำนวณหา <strong>ช่วงเวลาสัมผัสโรค (Exposure Period / Time of Exposure)</strong> และ <strong>ระยะฟักตัว (Incubation Period)</strong> พร้อมภาพสไลด์จริงทุกแผ่นของ <strong>ผศ.ดร.นพ.ธนภูมิ รัตนานุพงศ์ (Lecture 9 หน้า 41–79)</strong> และแผนภาพ SVG จำลองการลากเส้นทีละขั้น:
+          </p>
+
+          <!-- Interactive Annotated SVG Diagram -->
+          <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:12px; padding:18px; margin:14px 0;">
+            <h4 style="margin:0 0 10px; color:var(--accent);"><i class="fa-solid fa-pen-ruler"></i> แผนภาพจำลองการลากเส้นคำนวณหา Exposure Period บนกราฟ Epidemic Curve (วาดตามนี้ในห้องสอบได้เลย!)</h4>
+            <div style="overflow-x:auto;">
+              <svg viewBox="0 0 860 340" style="width:100%; max-width:860px; height:auto; display:block; margin:0 auto; font-family:Sarabun, sans-serif;">
+                <!-- Background -->
+                <rect x="0" y="0" width="860" height="340" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+                <!-- Axes -->
+                <line x1="80" y1="260" x2="820" y2="260" stroke="#1e293b" stroke-width="2.5"/>
+                <line x1="80" y1="40" x2="80" y2="260" stroke="#1e293b" stroke-width="2.5"/>
+                <text x="35" y="150" fill="#1e293b" font-size="13" font-weight="800" transform="rotate(-90 35,150)" text-anchor="middle">จำนวนผู้ป่วย (No. of Cases)</text>
+                <text x="450" y="325" fill="#1e293b" font-size="13.5" font-weight="800" text-anchor="middle">เวลา / วันที่เริ่มมีอาการป่วย (Time / Date of Onset)</text>
+
+                <!-- Time Ticks on X-axis (08:00 to 24:00) -->
+                <!-- Let each hour = 40px from x=100 (08:00) to x=740 (24:00) -->
+                <g font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">
+                  <text x="100" y="280">08:00</text>
+                  <text x="140" y="280">09:00</text>
+                  <text x="180" y="280">10:00</text>
+                  <text x="220" y="280">11:00</text>
+                  <text x="260" y="280">12:00</text>
+                  <text x="300" y="280">13:00</text>
+                  <text x="340" y="280">14:00</text>
+                  <text x="380" y="280">15:00</text>
+                  <text x="420" y="280">16:00</text>
+                  <text x="460" y="280">17:00</text>
+                  <text x="500" y="280">18:00</text>
+                  <text x="540" y="280">19:00</text>
+                  <text x="580" y="280">20:00</text>
+                  <text x="620" y="280">21:00</text>
+                  <text x="660" y="280">22:00</text>
+                  <text x="700" y="280">23:00</text>
+                  <text x="780" y="280">02:00 (+1d)</text>
+                </g>
+
+                <!-- Highlight Exposure Period Box (09:00 to 11:00 -> x=140 to x=220) -->
+                <rect x="140" y="55" width="80" height="205" fill="rgba(16,185,129,0.16)" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+                <text x="180" y="75" fill="#047857" font-size="12.5" font-weight="800" text-anchor="middle">🎯 Exposure Period</text>
+                <text x="180" y="92" fill="#047857" font-size="12" font-weight="800" text-anchor="middle">(09:00 – 11:00 น.)</text>
+
+                <!-- Histogram Bars (Onset from 15:00 to 23:00, Peak at 18:00) -->
+                <!-- 15:00 (First case): x=380 -->
+                <rect x="365" y="230" width="35" height="30" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- 16:00: x=400 -->
+                <rect x="400" y="195" width="35" height="65" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- 17:00: x=435 -->
+                <rect x="435" y="140" width="35" height="120" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- 18:00 (PEAK!): x=470 -->
+                <rect x="470" y="85" width="40" height="175" fill="#2563eb" stroke="#1e3a8a" stroke-width="2"/>
+                <text x="490" y="75" fill="#1e3a8a" font-size="12.5" font-weight="800" text-anchor="middle">★ PEAK (18:00 น.)</text>
+                <!-- 19:00: x=510 -->
+                <rect x="510" y="130" width="35" height="130" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- 20:00: x=545 -->
+                <rect x="545" y="175" width="35" height="85" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- 21:00: x=580 -->
+                <rect x="580" y="205" width="35" height="55" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- 22:00: x=615 -->
+                <rect x="615" y="225" width="35" height="35" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- 23:00 (Last case of main wave): x=650 -->
+                <rect x="650" y="238" width="35" height="22" fill="#3b82f6" stroke="#1d4ed8" stroke-width="1.5"/>
+                <!-- Outlier at 02:00 (+1d): x=765 -->
+                <rect x="765" y="242" width="28" height="18" fill="#f43f5e" stroke="#be123c" stroke-width="1.5"/>
+                <text x="779" y="232" fill="#be123c" font-size="11.5" font-weight="800" text-anchor="middle">Outlier!</text>
+
+                <!-- Arrow 1 (Orange): From Peak (18:00, x=490) back by Median IP (8 hrs -> x=170, 10:00) -->
+                <path d="M 490 85 L 490 48 L 170 48 L 170 255" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+                <polygon points="170,258 165,248 175,248" fill="#ea580c"/>
+                <text x="335" y="40" fill="#c2410c" font-size="12.5" font-weight="800" text-anchor="middle">① นับจาก Peak (18:00) ย้อนหลัง Median IP (8 ชม.) = 10:00 น.</text>
+
+                <!-- Arrow 2 (Pink): From First Case (15:00, x=380) back by Min IP (4 hrs -> x=220, 11:00) -->
+                <path d="M 380 230 L 380 185 L 220 185 L 220 255" fill="none" stroke="#db2777" stroke-width="2.5"/>
+                <polygon points="220,258 215,248 225,248" fill="#db2777"/>
+                <text x="300" y="178" fill="#be185d" font-size="12" font-weight="800" text-anchor="middle">② รายแรก (15:00) − Min IP (4 ชม.) = 11:00 น.</text>
+
+                <!-- Arrow 3 (Purple): From Last Case (23:00, x=685) back by Max IP (14 hrs -> x=140, 09:00) -->
+                <path d="M 670 238 L 670 118 L 140 118 L 140 255" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,3"/>
+                <polygon points="140,258 135,248 145,248" fill="#7c3aed"/>
+                <text x="410" y="112" fill="#6d28d9" font-size="12" font-weight="800" text-anchor="middle">③ รายสุดท้ายกลุ่มหลัก (23:00) − Max IP (14 ชม.) = 09:00 น.</text>
+              </svg>
+            </div>
+            <p style="margin:10px 0 0; font-size:13.8px;">
+              <strong>📌 สรุปวิธีเขียนตอบจากแผนภาพด้านบน:</strong><br>
+              • ถ้าโจทย์ถาม <strong>"จุดเวลาที่น่าจะสัมผัสโรคมากที่สุด (Most probable point of exposure)"</strong> $\to$ เอา <strong>Peak ($18:00\text{ น.}$) $-$ Median IP ($8\text{ ชม.}$) $= \mathbf{10:00\text{ น.}}$</strong><br>
+              • ถ้าโจทย์ถาม <strong>"ช่วงเวลาที่สัมผัสโรค (Exposure Period)"</strong> $\to$ ใช้สไลด์หน้า 75 ของ อ.ธนภูมิ (ช่วงระหว่าง <strong>$\text{Peak} - \text{Median IP}$</strong> กับ <strong>$\text{First case} - \text{Min IP}$</strong> คือ $\mathbf{10:00 - 11:00\text{ น.}}$) หรือใช้ <strong>$\text{Last case} - \text{Max IP}$ ($23:00 - 14\text{ ชม.} = 09:00\text{ น.}$)</strong> ถึง <strong>$\text{First case} - \text{Min IP}$ ($15:00 - 4\text{ ชม.} = 11:00\text{ น.}$)</strong> ได้ช่วงเวลาสัมผัสโรคคือ <strong>$\mathbf{09:00 - 11:00\text{ น.}}$</strong> (ในห้องสอบเขียนแสดงทั้ง 3 เส้น ①, ②, ③ ได้คะแนนเต็ม 100% แน่นอน!)
+            </p>
+          </div>
+
+          <!-- Complete 8-Slide Visual Gallery from L9 -->
+          <h4>แกลเลอรีภาพสไลด์จริงครบทั้ง 8 แผ่นของ ผศ.ดร.นพ.ธนภูมิ (L9 หน้า 41, 42, 43, 59, 75, 76, 77, 79)</h4>
+          <div class="grid-2" style="gap:14px;">
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#e11d48;">★ สไลด์หน้า 75: How to calculate exposure time (Typhoid fever)</div>
+              <img src="images/slide_L9_p75.png" alt="Slide 75" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                <strong>โจทย์ในสไลด์:</strong> ไข้ไทฟอยด์มี $\text{Median IP} = 15\text{ วัน}$ ($\text{Min} = 3\text{ วัน}, \text{Max} = 60\text{ วัน}$)<br>
+                • <strong>เส้นสีส้ม:</strong> ลากจากยอดกราฟสูงสุด (Peak) ถอยหลังไปทางซ้าย $15\text{ วัน}$ ($\text{Median IP}$)<br>
+                • <strong>เส้นสีชมพู:</strong> ลากจากผู้ป่วยรายแรก (แท่งแรกสุด) ถอยหลังไปทางซ้าย $3\text{ วัน}$ ($\text{Min IP}$)<br>
+                • <strong>ปีกกาสีม่วง (Exposure time):</strong> ช่วงเวลาระหว่างปลายลูกศรสีส้มและสีชมพู คือช่วงเวลาที่ผู้ป่วยได้รับเชื้อ!
+              </p>
+            </div>
+
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#e11d48;">★ สไลด์หน้า 76: การนับย้อนจาก Peak ด้วย Median Incubation Period</div>
+              <img src="images/slide_L9_p76.png" alt="Slide 76" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                <strong>หลักการ:</strong> ในการระบาดแบบแหล่งโรคร่วมจุดเดียว (Point-source outbreak) ระยะห่างระหว่างจุดที่ได้รับเชื้อ (<strong>Time of exposure</strong> ลูกศรสีแดงซ้ายสุด) ไปจนถึงยอดกราฟ (<strong>Peak</strong>) จะเท่ากับ <strong>Median Incubation Period</strong> พอดี ดังนั้นถ้ารู้ Peak และรู้ Median IP ก็ลบถอยหลังไปหา Time of exposure ได้ทันที!
+              </p>
+            </div>
+
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#2563eb;">★ สไลด์หน้า 77: วิธีหา Min (9 hr.), Median (13 hr.), Max (28 hr.)</div>
+              <img src="images/slide_L9_p77.png" alt="Slide 77" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                <strong>เมื่อรู้ Time of exposure (ที่ชั่วโมงที่ 0):</strong><br>
+                • <strong>Min IP $= 9\text{ ชั่วโมง}$:</strong> จากชั่วโมงที่ 0 ไปถึงผู้ป่วยรายแรก<br>
+                • <strong>Median (Average) IP $= 13\text{ ชั่วโมง}$:</strong> จากชั่วโมงที่ 0 ไปถึงยอดกราฟสูงสุด (Peak)<br>
+                • <strong>Max IP $= 28\text{ ชั่วโมง}$:</strong> จากชั่วโมงที่ 0 ไปถึงผู้ป่วยรายสุดท้ายของกลุ่มหลัก (ไม่นับขีดเล็กๆ ที่ชั่วโมง 32–48 ซึ่งเป็น Outliers/Secondary cases) $\implies$ <strong>Range $= 9 - 28\text{ ชั่วโมง}$</strong>
+              </p>
+            </div>
+
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#059669;">★ สไลด์หน้า 79: กรณีศึกษาจริง งานเลี้ยงวันที่ 17 เม.ย. เวลา 12.00 น.</div>
+              <img src="images/slide_L9_p79.png" alt="Slide 79" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                <strong>วิธีอ่านกราฟสไลด์หน้า 79:</strong> รับประทานอาหารเวลา <strong>12.00 น.</strong> วันที่ 17 เม.ย.<br>
+                • รายแรกเริ่มป่วยเวลา <strong>12.30 น.</strong> $\implies \text{Min IP} = 12.30 - 12.00 = \mathbf{30\text{ นาที}}$<br>
+                • ยอดกราฟสูงสุด (28 ราย) อยู่เวลา <strong>16.00 น.</strong> $\implies \text{ระยะฟักตัวเฉลี่ย} = 16.00 - 12.00 = \mathbf{4\text{ ชั่วโมง}}$<br>
+                • รายสุดท้ายของกลุ่มหลักอยู่เวลา <strong>20.00 น.</strong> $\implies \text{Max IP} = 20.00 - 12.00 = \mathbf{8\text{ ชั่วโมง}}$ (ส่วนรายที่ป่วยตี 1–2 ของวันที่ 18 เม.ย. คือ Outlier!)
+              </p>
+            </div>
+
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#0d9488;">สไลด์หน้า 41: Point-Source Common Source Outbreak</div>
+              <img src="images/slide_L9_p41.png" alt="Slide 41" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                <strong>แหล่งโรคร่วมจุดเดียว (Point-source):</strong> ทุกคนได้รับเชื้อจากแหล่งเดียวกันในมื้อเดียวกัน กราฟพุ่งขึ้นอย่างรวดเร็วและลดลงเร็ว โดยความกว้างของก้อนกราฟทั้งหมดอยู่ภายใน <strong>1 ระยะฟักตัว (Within 1 incubation period)</strong>
+              </p>
+            </div>
+
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#7c3aed;">สไลด์หน้า 42: Propagated Source Outbreak (แพร่คนสู่คน)</div>
+              <img src="images/slide_L9_p42.png" alt="Slide 42" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                <strong>แพร่กระจายจากคนสู่คน (Propagated source):</strong> กราฟมี <strong>หลายยอดคลื่น (Multiple peaks)</strong> ที่สูงขึ้นเรื่อยๆ โดยระยะห่างระหว่างยอดคลื่นที่ติดกัน เท่ากับ <strong>1 ระยะฟักตัวของโรค ($1\text{ IP}$)</strong> พอดี!
+              </p>
+            </div>
+
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#d97706;">สไลด์หน้า 43: Mixed Source Outbreak (แหล่งโรคแบบผสม)</div>
+              <img src="images/slide_L9_p43.png" alt="Slide 43" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                <strong>แหล่งโรคแบบผสม (Mixed source):</strong> เริ่มจากการระบาดแหล่งโรคร่วมก้อนใหญ่ก่อน (Common source) แล้วตามด้วยลูกคลื่นของการแพร่จากคนสู่คน (Secondary person-to-person transmission)
+              </p>
+            </div>
+
+            <div style="background:var(--surface); border:1.5px solid var(--border-dark); border-radius:10px; padding:12px;">
+              <div style="font-weight:800; font-size:14px; margin-bottom:6px; color:#be185d;">สไลด์หน้า 59: First Case (Primary Case) vs. Index Case</div>
+              <img src="images/slide_L9_p59.png" alt="Slide 59" style="width:100%; border-radius:6px; border:1px solid var(--border);">
+              <p style="font-size:13px; margin:8px 0 0;">
+                • <strong>First case / Primary case:</strong> ผู้ป่วยรายแรกสุดที่เริ่มป่วยในชุมชนนั้น (ซ้ายสุดของกราฟ)<br>
+                • <strong>Index case:</strong> ผู้ป่วยรายแรกที่<strong>แพทย์หรือนักระบาดวิทยาตรวจพบและรายงานเข้าสู่ระบบ</strong> จนนำไปสู่การเริ่มสอบสวนโรค (Index case ไม่จำเป็นต้องเป็น Primary case เสมอไป!)
+              </p>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <!-- ============================================================ -->
