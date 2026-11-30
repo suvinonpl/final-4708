@@ -2408,6 +2408,48 @@
               </li>
               <li>เมื่อนำชุดตรวจไปใช้ในคลินิกเฉพาะทางหรือกลุ่มเสี่ยงสูงที่มี <strong>Prevalence สูงขึ้น</strong> $\implies$ <strong>ค่า PPV จะเพิ่มขึ้น</strong> และ <strong>NPV จะลดลง</strong></li>
             </ul>
+            <div class="table-wrapper" style="margin-top:12px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th colspan="4" style="text-align:center;">📊 ตัวอย่างจากสไลด์: Analysis of Liver Scan Data เมื่อความชุกเปลี่ยนจาก 0.75 (75%) เป็น 0.25 (25%)</th>
+                  </tr>
+                  <tr>
+                    <th>ค่าพารามิเตอร์</th>
+                    <th>Prevalence = 0.75 (75%)<br><small>(เช่น คลินิกตับเฉพาะทาง)</small></th>
+                    <th>Prevalence = 0.25 (25%)<br><small>(เช่น ผู้ป่วยทั่วไป)</small></th>
+                    <th>ข้อสรุปความสัมพันธ์ (จดตามลายมือบนสไลด์!)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Sensitivity (ความไว)</strong></td>
+                    <td><strong>0.90 (90%)</strong></td>
+                    <td><strong>0.90 (90%)</strong></td>
+                    <td><strong>คงที่เสมอ!</strong> (เป็นคุณสมบัติของเครื่องตรวจ ไม่ขึ้นกับ Prevalence)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Specificity (ความจำเพาะ)</strong></td>
+                    <td><strong>0.63 (63%)</strong></td>
+                    <td><strong>0.63 (63%)</strong></td>
+                    <td><strong>คงที่เสมอ!</strong> (เป็นคุณสมบัติของเครื่องตรวจ ไม่ขึ้นกับ Prevalence)</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Positive Predictive Value (PPV)</strong></td>
+                    <td style="background:rgba(16,185,129,0.14);font-weight:800;">0.88 (88%)</td>
+                    <td style="background:rgba(244,63,94,0.14);font-weight:800;">0.45 (45%) &downarrow;</td>
+                    <td><strong>$\text{PPV} \propto \text{Prevalence}$ (แปรผันตรงกับความชุก)</strong><br><small>และ PPV แปรผันตาม 3 ปัจจัย: ① Sensitivity ② Specificity ③ Prevalence (โดย Spec มีผลต่อ PPV มากกว่า Sens!)</small></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Negative Predictive Value (NPV)</strong></td>
+                    <td style="background:rgba(244,63,94,0.14);font-weight:800;">0.67 (67%)</td>
+                    <td style="background:rgba(16,185,129,0.14);font-weight:800;">0.95 (95%) &uparrow;</td>
+                    <td><strong>$\text{NPV} \propto \frac{1}{\text{Prevalence}}$ (แปรผกผันกับความชุก)</strong><br><small>เมื่อความชุกลดลง คนส่วนใหญ่เป็นคนปกติ ผลตรวจลบจึงยิ่งมั่นใจว่าไม่เป็นโรคจริง (NPV สูงขึ้น)</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
           </div>
         </div>
 
