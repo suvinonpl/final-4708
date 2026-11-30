@@ -2582,6 +2582,36 @@
                   </tbody>
                 </table>
               </div>
+              <div class="formula-box" style="margin-top:12px;">
+                <div class="formula-title"><i class="fa-solid fa-calculator"></i> สูตรลัดคำนวณ Net Sensitivity &amp; Net Specificity (Sequential vs. Parallel)</div>
+                <p style="margin:4px 0;"><strong>1) Sequential / Serial Testing (ตรวจตามลำดับ — AND rule: ต้องบวกทั้ง 2 การตรวจ):</strong></p>
+                $$\textbf{Net Sensitivity}_{\text{serial}} = \text{Se}_1 \times \text{Se}_2 \quad (\text{ความไวรวมลดลง } \downarrow)$$
+                $$\textbf{Net Specificity}_{\text{serial}} = \text{Sp}_1 + (1 - \text{Sp}_1) \times \text{Sp}_2 = 1 - [(1 - \text{Sp}_1)(1 - \text{Sp}_2)] \quad (\text{ความจำเพาะรวมเพิ่มขึ้น } \uparrow)$$
+                <p style="margin:8px 0 4px;"><strong>2) Parallel Testing (ตรวจพร้อมกัน — OR rule: บวกอย่างน้อย 1 การตรวจถือว่าบวก):</strong></p>
+                $$\textbf{Net Sensitivity}_{\text{parallel}} = \text{Se}_1 + (1 - \text{Se}_1) \times \text{Se}_2 = 1 - [(1 - \text{Se}_1)(1 - \text{Se}_2)] \quad (\text{ความไวรวมเพิ่มขึ้น } \uparrow)$$
+                $$\textbf{Net Specificity}_{\text{parallel}} = \text{Sp}_1 \times \text{Sp}_2 \quad (\text{ความจำเพาะรวมลดลง } \downarrow)$$
+              </div>
+
+              <div class="callout callout-exam" style="margin-top:12px;">
+                <div class="callout-title"><i class="fa-solid fa-heart-pulse"></i> ตัวอย่างคำนวณจากสไลด์: Sequential Screening โรคหลอดเลือดหัวใจ (CAD: Resting ECG $\to$ EST)</div>
+                <p style="margin:4px 0;">
+                  <strong>โจทย์:</strong> คัดกรอง CAD ในประชากร $10,000$ คน ($\text{Prevalence} = 10\% \implies$ มี CAD $D^+ = 1,000$ คน, ไม่มี CAD $D^- = 9,000$ คน)<br>
+                  • <strong>ขั้นที่ 1 ตรวจ Resting ECG ($\text{Se}_1 = 50\%, \text{Sp}_1 = 65\%$):</strong><br>
+                  &nbsp;&nbsp;– ในกลุ่มมี CAD $1,000$ คน: ผลบวก $TP_1 = 50\% \times 1,000 = \mathbf{500\text{ คน}}$ (ส่งตรวจต่อ), ผลลบ $FN_1 = \mathbf{500\text{ คน}}$ (หลุดในด่านแรก)<br>
+                  &nbsp;&nbsp;– ในกลุ่มไม่มี CAD $9,000$ คน: ผลลบ $TN_1 = 65\% \times 9,000 = \mathbf{5,850\text{ คน}}$ (คัดออกว่าปกติ), ผลบวกลวง $FP_1 = 9,000 - 5,850 = \mathbf{3,150\text{ คน}}$ (ส่งตรวจต่อ)<br>
+                  &nbsp;&nbsp;$\implies$ <strong>ส่งเฉพาะผู้ที่ได้ผลบวกด่านแรก $500 + 3,150 = \mathbf{3,650\text{ คน}}$ ไปตรวจ EST ต่อ</strong> (ช่วยลดจำนวนคนต้องวิ่งสายพาน EST ลงถึง $63.5\%$!)<br>
+                  • <strong>ขั้นที่ 2 ตรวจ Exercise Stress Test (EST: $\text{Se}_2 = 70\%, \text{Sp}_2 = 80\%$) เฉพาะใน $3,650$ คนที่ผลบวกด่านแรก:</strong><br>
+                  &nbsp;&nbsp;– ในกลุ่มมี CAD ที่ผ่านด่านแรกมา $500$ คน: <strong>ผลบวกทั้งสองด่าน ($TP_{\text{net}}$)</strong> $= 70\% \times 500 = \mathbf{350\text{ คน}}$, ผลลบด่านสอง $FN_2 = \mathbf{150\text{ คน}}$<br>
+                  &nbsp;&nbsp;– ในกลุ่มไม่มี CAD ที่ผ่านด่านแรกมา $3,150$ คน: ผลลบด่านสอง $TN_2 = 80\% \times 3,150 = \mathbf{2,520\text{ คน}}$, <strong>ผลบวกลวงทั้งสองด่าน ($FP_{\text{net}}$)</strong> $= 3,150 - 2,520 = \mathbf{630\text{ คน}}$<br>
+                  • <strong>ขั้นที่ 3 สรุปตารางผลรวม Sequential Test (AND rule):</strong><br>
+                  &nbsp;&nbsp;– ผลบวกสุทธิ (บวกทั้งคู่): $TP_{\text{net}} = \mathbf{350\text{ คน}}$, $FP_{\text{net}} = \mathbf{630\text{ คน}}$ (รวมผลบวก $= 980$ คน)<br>
+                  &nbsp;&nbsp;– ผลลบสุทธิ (ลบอย่างน้อย 1 ด่าน): $FN_{\text{net}} = 500 + 150 = \mathbf{650\text{ คน}}$, $TN_{\text{net}} = 5,850 + 2,520 = \mathbf{8,370\text{ คน}}$ (รวมผลลบ $= 9,020$ คน)<br>
+                  &nbsp;&nbsp;– $\textbf{Net Sensitivity} = \frac{350}{1,000} = 0.50 \times 0.70 = \mathbf{0.35\text{ (35\%)}}$<br>
+                  &nbsp;&nbsp;– $\textbf{Net Specificity} = \frac{8,370}{9,000} = 0.65 + (0.35 \times 0.80) = \mathbf{0.93\text{ (93\%)}}$<br>
+                  &nbsp;&nbsp;– <em>ข้อสังเกตตามที่จดในสไลด์:</em> Sequential test เหมาะกับประชากรที่ Prevalence ไม่สูงมาก เพื่อใช้การตรวจด่านแรกที่ราคาถูกคัดกรองคนส่วนใหญ่ที่ไม่เป็นโรคออกไปก่อน ช่วยประหยัดค่าใช้จ่ายในการส่งตรวจด่านที่สองที่มีราคาแพง และช่วยเพิ่ม Specificity &amp; PPV เพื่อยืนยันการวินิจฉัย
+                </p>
+              </div>
+
             </div>
           </div>
         </div>
