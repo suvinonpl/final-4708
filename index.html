@@ -2082,6 +2082,53 @@
         </div>
       </div>
 
+
+      <div class="callout callout-exam" style="margin-top:14px;">
+        <div class="callout-title"><i class="fa-solid fa-scale-unbalanced"></i> สรุป Type I Error ($\alpha$), Type II Error ($\beta$) และ Statistical Power ($1 - \beta$) (ตามโน้ตลายมือ &amp; สไลด์ L7–8 อ.นรินทร์)</div>
+        <div class="table-wrapper" style="margin:8px 0;">
+          <table>
+            <thead>
+              <tr>
+                <th>ชนิดความคลาดเคลื่อน (Random Error)</th>
+                <th>สัญลักษณ์ &amp; ค่ามาตรฐาน</th>
+                <th>ชื่อเรียกเข้าใจง่าย (ตามที่จด!)</th>
+                <th>ความหมายทางสถิติ &amp; ทางคลินิก</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>1. Type I Error</strong></td>
+                <td><strong>$\alpha$ (Alpha)</strong><br><small>(ปกติตั้งไว้ $= 0.05$ หรือ $5\%$)</small></td>
+                <td><span class="badge badge-rose">False Positive ($+$)</span><br><strong>"ความจริงไม่ต่าง แต่สรุปว่าต่าง"</strong></td>
+                <td>
+                  • <strong>$H_0$ is TRUE, but we Reject $H_0$</strong><br>
+                  • เช่น ยาใหม่ความจริง<strong>ไม่ได้ผล</strong> (ไม่ต่างจากยาหลอก) แต่ผลการศึกษากลับสรุปว่ายาได้ผล ($p &lt; 0.05$ โดยบังเอิญ)
+                </td>
+              </tr>
+              <tr>
+                <td><strong>2. Type II Error</strong></td>
+                <td><strong>$\beta$ (Beta)</strong><br><small>(ปกติตั้งไว้ $= 0.20$ หรือ $0.10$)</small></td>
+                <td><span class="badge badge-amber">False Negative ($-$)</span><br><strong>"ความจริงต่าง แต่สรุปว่าไม่ต่าง"</strong></td>
+                <td>
+                  • <strong>$H_1$ is TRUE ($H_0$ is false), but we Fail to reject $H_0$</strong><br>
+                  • เช่น ยาใหม่ความจริง<strong>ได้ผลดีจริง</strong> แต่การศึกษากลับตรวจไม่พบความแตกต่าง ($p \ge 0.05$) <strong>สาเหตุหลักเกิดจากขนาดตัวอย่าง ($n$) น้อยเกินไป!</strong>
+                </td>
+              </tr>
+              <tr>
+                <td><strong>3. Statistical Power (อำนาจการทดสอบ)</strong></td>
+                <td><strong>$\text{Power} = 1 - \beta$</strong><br><small>(ปกติตั้งไว้ $= 80\%$ หรือ $90\%$)</small></td>
+                <td><span class="badge badge-emerald">True Positive ($+$)</span><br><strong>"ความจริงต่าง และตรวจเจอว่าต่าง"</strong></td>
+                <td>
+                  • โอกาสที่จะปฏิเสธ $H_0$ ได้อย่างถูกต้องเมื่อ $H_1$ เป็นจริง (ตรวจจับผลต่างที่มีอยู่จริงได้สำเร็จ)<br>
+                  • <strong>ถ้า $\beta$ น้อย $\implies$ Power ($1-\beta$) จะเยอะ!</strong><br>
+                  • <strong>วิธีเพิ่ม Power (ลด $\beta$):</strong> <strong>เพิ่มขนาดกลุ่มตัวอย่าง (Increase sample size $n$)</strong>! (จำสไลด์ อ.นรินทร์: Cure rate 60% vs 40% ถ้ากลุ่มละ 5 คนได้ $p=0.80$ ไม่ซิกเพราะเกิด Type II error จาก $n$ น้อย; แต่พอเพิ่มเป็นกลุ่มละ 100 คน ได้ $p=0.007$ ซิกทันที!)
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <h3 class="sub-title">2.2 ประเภทของสาเหตุ (Necessary vs. Sufficient Causes — สไลด์ P70)</h3>
       <div class="table-wrap">
         <table>
