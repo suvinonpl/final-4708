@@ -2294,6 +2294,43 @@
               </ol>
             </div>
           </div>
+          <div class="callout callout-exam" style="margin-top:16px;">
+            <div class="callout-title"><i class="fa-solid fa-chart-column"></i> คู่มือเจาะลึก Epidemic Curve &amp; วิธีคำนวณหา Exposure Period / Incubation Period (ตรงตามสไลด์ L9 หน้า 57–83 ของ อ.ธนภูมิ!)</div>
+            <p style="margin:6px 0;">
+              <strong>1. คำศัพท์สำคัญบนกราฟ Epidemic Curve (สไลด์หน้า 59 &amp; 61):</strong><br>
+              • <strong>Primary case:</strong> ผู้ป่วยรายแรกที่นำโรคเข้ามาในกลุ่มประชากรหรือชุมชนนั้น<br>
+              • <strong>Index case:</strong> ผู้ป่วยรายแรกที่<strong>ถูกตรวจพบหรือรายงานเข้าสู่ระบบเฝ้าระวัง</strong>ให้ทีมระบาดวิทยาทราบ (Index case ไม่จำเป็นต้องเป็น Primary case เสมอไป!)<br>
+              • <strong>Secondary cases:</strong> ผู้ที่ติดเชื้อต่อมาจาก Primary case (มักปรากฏเป็นลูกคลื่นระลอกหลัง หรือ Outlier ท้ายกราฟ)<br>
+              • <strong>Outliers (ผู้ป่วยนอกกลุ่ม):</strong> (ก) หากอยู่<strong>หน้าสุดก่อนกลุ่มหลัก</strong> อาจเป็นแหล่งโรค/แม่ครัวที่ป่วยก่อนแล้วแพร่เชื้อลงอาหาร (ข) หากอยู่<strong>หลังสุดห่างจากกลุ่มหลัก</strong> อาจเป็น Secondary case ที่ติดจากคนในบ้าน หรือคนที่ห่ออาหารจากงานเลี้ยงกลับไปกินทีหลัง!
+            </p>
+            <div class="grid-2" style="margin-top:10px;">
+              <div class="formula-box" style="margin:0;">
+                <div class="formula-title">กรณีที่ 1: รู้ชนิดโรคและระยะฟักตัว $\longrightarrow$ คำนวณย้อนหา "เวลา/ช่วงเวลาสัมผัสโรค (Exposure Time / Exposure Period)" (สไลด์หน้า 75–76)</div>
+                <p style="margin:4px 0;"><strong>วิธีที่ 1 (หาจุดเวลาสัมผัสโรคจากยอดกราฟ Peak):</strong></p>
+                $$\textbf{Time of Exposure} = \text{เวลาที่ยอดกราฟสูงสุด (Peak)} - \text{Median Incubation Period}$$
+                <p style="margin:4px 0;"><strong>วิธีที่ 2 (หาช่วงเวลาสัมผัสโรค Exposure Period จากรายแรกและรายสุดท้าย):</strong></p>
+                $$\text{จุดเริ่มสัมผัสโรค ($T_1$)} = \text{เวลาเริ่มป่วยของรายแรก (First case)} - \textbf{Min IP}$$
+                $$\text{จุดสิ้นสุดสัมผัสโรค ($T_2$)} = \text{เวลาเริ่มป่วยของรายสุดท้าย (Last case)} - \textbf{Max IP}$$
+                <p style="margin:4px 0;"><small>• <strong>ตัวอย่างที่ 1 (Point Exposure):</strong> เชื้อมี $\text{Min IP} = 2\text{ ชม.}, \text{Median IP} = 4\text{ ชม.}, \text{Max IP} = 6\text{ ชม.}$ กราฟมีผู้ป่วยรายแรก 14:00 น., Peak 16:00 น., รายสุดท้าย 18:00 น.<br>
+                $\to$ นับย้อนจาก Peak: $16:00 - 4\text{ ชม.} = \mathbf{12:00\text{ น.}}$<br>
+                $\to$ นับย้อนจากรายแรก: $14:00 - 2\text{ ชม.} = \mathbf{12:00\text{ น.}}$ และรายสุดท้าย: $18:00 - 6\text{ ชม.} = \mathbf{12:00\text{ น.}}$ (มื้อเที่ยง 12:00 น. ตรงกันเป๊ะ!)<br>
+                • <strong>ตัวอย่างที่ 2 (Exposure Period เป็นช่วงเวลา):</strong> เชื้อมี $\text{Min IP} = 6\text{ ชม.}, \text{Max IP} = 12\text{ ชม.}$ รายแรกป่วย 14:00 น. ($14:00 - 6 = \mathbf{08:00\text{ น.}}$), รายสุดท้ายป่วย 23:00 น. ($23:00 - 12 = \mathbf{11:00\text{ น.}}$) $\implies$ <strong>Exposure Period คือช่วงเวลา $\mathbf{08:00 - 11:00\text{ น.}}$</strong></small></p>
+              </div>
+              <div class="formula-box" style="margin:0;">
+                <div class="formula-title">กรณีที่ 2: รู้เวลากินอาหาร/เวลาสัมผัสโรค $\longrightarrow$ คำนวณหา "ระยะฟักตัว (Min, Max, Median IP)" (สไลด์หน้า 77 &amp; 79)</div>
+                $$\textbf{Min Incubation Period} = \text{เวลาเริ่มป่วยรายแรก (First case)} - \text{เวลาที่สัมผัสโรค}$$
+                $$\textbf{Max Incubation Period} = \text{เวลาเริ่มป่วยรายสุดท้าย (Last case)} - \text{เวลาที่สัมผัสโรค}$$
+                $$\textbf{Median Incubation Period} = \text{เวลาที่ยอดกราฟสูงสุด (Peak)} - \text{เวลาที่สัมผัสโรค}$$
+                <p style="margin:4px 0;"><small>• <strong>ตัวอย่างจากสไลด์หน้า 67–83 (งานเลี้ยงชมรมดนตรีไทย รร. ก):</strong><br>
+                – นักเรียนร่วมงานเลี้ยง $178$ คน รับประทานอาหารมื้อกลางวันวันที่ 17 เม.ย. เวลา <strong>12:00 น.</strong><br>
+                – ผู้ป่วยรายแรกมีอาการเวลา <strong>12:30 น.</strong> $\implies \text{Min IP} = 12:30 - 12:00 = \mathbf{30\text{ นาที}}$<br>
+                – ยอดกราฟ (Peak) อยู่ที่เวลา <strong>16:00 น.</strong> $\implies \text{Median (Average) IP} = 16:00 - 12:00 = \mathbf{4\text{ ชั่วโมง}}$<br>
+                – ผู้ป่วยกลุ่มหลักรายสุดท้ายมีอาการเวลา <strong>20:00 น.</strong> $\implies \text{Max IP} = 20:00 - 12:00 = \mathbf{8\text{ ชั่วโมง}}$<br>
+                – จากตารางอาหาร 8 ชนิด พบว่า <strong>เอแคลร์</strong> มี $AR_{\text{ate}} = \frac{74}{85} = \mathbf{87.06\%}$ เทียบกับ $AR_{\text{not ate}} = \frac{12}{93} = \mathbf{12.90\%}$ ได้ค่า $\textbf{RR} = \frac{87.06\%}{12.90\%} = \mathbf{6.75\text{ เท่า}}$ สูงที่สุด!</small></p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
