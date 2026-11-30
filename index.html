@@ -1822,8 +1822,12 @@
               </ol>
             </div>
             <div class="formula-box">
-              <div class="formula-title">วิธีที่ 2: ใช้สูตรของ Bayes โดยตรง (ให้คำตอบเท่ากันทุกทศนิยม)</div>
-              $$\text{PPV} = \frac{\text{Sens} \times \text{Prev}}{(\text{Sens} \times \text{Prev}) + (1 - \text{Spec})(1 - \text{Prev})} = \frac{0.80 \times 0.05}{(0.80 \times 0.05) + (0.10 \times 0.95)} = \frac{0.040}{0.040 + 0.095} = \mathbf{29.63\%}$$
+              <div class="formula-title">วิธีที่ 2: ใช้สูตร Bayes' Theorem โดยตรงตามสไลด์ (ให้คำตอบเท่ากันทุกทศนิยม!)</div>
+              $$\textbf{PPV} = \frac{\underbrace{\text{Sensitivity} \times \text{Prevalence}}_{TP}}{\underbrace{(\text{Sensitivity} \times \text{Prevalence})}_{TP} + \underbrace{[(1 - \text{Specificity}) \times (1 - \text{Prevalence})]}_{FP}}$$
+              $$\textbf{NPV} = \frac{\underbrace{\text{Specificity} \times (1 - \text{Prevalence})}_{TN}}{\underbrace{[(1 - \text{Sensitivity}) \times \text{Prevalence}]}_{FN} + \underbrace{[\text{Specificity} \times (1 - \text{Prevalence})]}_{TN}}$$
+              <small>• แทนค่าตัวอย่าง ($\text{Sens}=0.80, \text{Spec}=0.90, \text{Prev}=0.05$):<br>
+              $\text{PPV} = \frac{0.80 \times 0.05}{(0.80 \times 0.05) + (0.10 \times 0.95)} = \frac{0.040}{0.040 + 0.095} = \frac{0.040}{0.135} = \mathbf{29.63\%}$<br>
+              $\text{NPV} = \frac{0.90 \times 0.95}{(0.20 \times 0.05) + (0.90 \times 0.95)} = \frac{0.855}{0.010 + 0.855} = \frac{0.855}{0.865} = \mathbf{98.84\%}$</small>
             </div>
           </div>
         </div>
